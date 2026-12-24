@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Grok Build and Start From Scratch</title>
+  <meta name="description" content="Install Grok Build from scratch, sign in, open a repository, and confirm the grok command works before you plan a real change.">
+  <style>
+:root {
+  --bg: #f6f3ee;
+  --paper: #fffdf9;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e0d6;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05);
+}
+.kicker {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2.1rem; margin-top: 0; }
+h2 { margin-top: 2rem; font-size: 1.45rem; }
+h3 { margin-top: 1.4rem; font-size: 1.15rem; }
+p, li { font-size: 1.05rem; }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0 8px;
+  background: #0b1220;
+}
+.caption, p:has(+ img), figcaption { color: var(--muted); }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+  background: #f3efe8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.note {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+}
+.card-list { list-style: none; padding: 0; margin: 0; }
+.card-list li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 12px;
+  background: white;
+}
+.card-list a { text-decoration: none; font-weight: 700; }
+.meta { color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a href="index.html">All articles</a> · <span>install-grok-build</span></div>
+    <article class="paper">
+      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
+      <h1>How to Install Grok Build and Start From Scratch</h1>
+<p>If you want to <strong>install Grok Build</strong>, aim for a working session inside a real repository. Setup is complete when the <code>grok</code> command starts, sign-in succeeds, and the agent can explain the project in front of it.</p>
+<p>This guide is for developers and freelancers who want a clean <em>grok build setup</em>. You will cover install, first launch, a first question, and the checks to run before a real edit. The wider method sits in <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
+<h2>What you need before you install</h2>
+<p>Official docs list three requirements: a supported system, a terminal with a project folder, and an account or API key for sign-in. On Windows, the docs say to use PowerShell or WSL. macOS and Linux are supported, with a glibc requirement on Linux. Alpine and other musl-based distributions are not supported. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
+<p>Keep the first project small and local. A repository you already understand makes it easier to judge whether the agent’s first summary is accurate.</p>
+<h2>1. How to install Grok Build and confirm the grok command</h2>
+<p>The first benefit of a documented install path is a short route from download to a command on <code>PATH</code>. Official docs provide an install command for macOS, Linux, and WSL, and a separate PowerShell command for Windows. On Windows, the current overview lists:</p>
+<p><code>irm https://x.ai/cli/unified/install.ps1 | iex</code></p>
+<p>After install, open a new terminal if the shell cannot find <code>grok</code>.</p>
+<p>Do not treat a successful download as proof that the tool is ready. Type <code>grok</code> only after you have changed into the project folder. That matches the documented start sequence: enter the project, then run the command.</p>
+<p>In the illustration below, you can see a Windows PowerShell window with the unified install command, a successful install message, the <code>grok</code> launch, and a signed-in session for <code>demo-app</code>.</p>
+<p><img alt="Illustration of a PowerShell window installing Grok Build and opening a signed-in grok session" src="../images/01-install-and-login.webp" /></p>
+<p>Figure 1: Illustration of install and first launch, with the account email redacted.</p>
+<p>If install fails, check the official overview again rather than guessing flags. Do not paste tokens into a published image.</p>
+<p>On Windows, follow the documented PowerShell path, or use WSL if that is already how you run project tools. Do not mix two installs in one first session. After the command is on <code>PATH</code>, close the old terminal and open a new one. That small step avoids a false failure when the current shell still has the old environment.</p>
+<p>Keep the project folder ordinary. The agent needs a real directory with files it can read. An empty folder can start a session, but it cannot prove that repository reading works. Install against a project you can inspect by hand.</p>
+<h2>2. Sign in with the method that matches the machine</h2>
+<p>The second benefit is a sign-in path that fits the environment. On your own machine, first launch opens a browser, and the session stays signed in after that. On SSH or a remote machine, official docs describe device-code login with <code>grok login --device-auth</code>. For CI and scripts, they describe an API key in the environment. See the <a href="https://docs.x.ai/build/overview">overview</a>.</p>
+<p>For a freelancer, this split matters. Interactive <em>grok login</em> on a laptop is not the same as unattended sign-in on a build agent. Keep those paths separate so a local session does not depend on a pipeline secret, and a pipeline does not depend on a browser.</p>
+<p>The caveat is secret handling. An API key is a credential. Do not put it in a prompt, a commit, or a published image.</p>
+<h2>3. Ask one question that any repository can answer</h2>
+<p>The third benefit is a cheap proof that install, sign-in, and project access all work. Official docs suggest starting with a request to explain the repo. The agent reads the files it needs, shows each step, and returns a summary. After that, you can point at a file with <code>@</code> and ask for a walkthrough.</p>
+<p>Use that first answer as a reading test. If the summary names the wrong entry point or invents a folder, stop and inspect the repository yourself. A fluent answer is not the same as a correct one.</p>
+<p>This step also shows the <em>grok command</em> in its normal interactive form. Real Python describes the same tool as a terminal agent that reads the repository it is started in. See <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python</a>.</p>
+<p>Then pick one file you already know and ask for a walkthrough with <code>@</code>. If the answer matches the file, you have a second check. If it does not, stop. Setup is not finished while the agent is describing a different project from the one on disk.</p>
+<p>Only after those two checks should you consider a real edit. The next habit is plan review, covered in <a href="grok-build-plan-mode.html">Grok Build plan mode</a>.</p>
+<h2>4. Update the CLI before you build a habit around it</h2>
+<p>The fourth benefit is a single update path. Official docs say one command, <code>grok update</code>, updates Grok for interactive and headless use. Run that before you write setup notes for someone else, because flags and screens can change.</p>
+<p>Keep <code>/feedback</code> in mind. The May 2026 launch note asked users to send bugs and requests from inside the product. See the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
+<p>If the first session opens but the repository summary looks wrong, do not continue to a large edit. Recheck the folder you started in, confirm that <code>grok</code> is running inside the project, and ask the same question again. A clean setup is a verified reading of the code in front of you.</p>
+<h2>Limits and caveats</h2>
+<p>Install success does not mean the agent is safe to leave unsupervised.</p>
+<ul>
+<li>A first summary can be incomplete.</li>
+<li>Plan mode and diff review still matter before a real edit. See <a href="grok-build-plan-mode.html">Grok Build plan mode</a>.</li>
+<li>Windows users need PowerShell or WSL, as the docs state.</li>
+<li>CI should not reuse a personal browser session. See <a href="grok-build-headless-ci.html">Grok Build headless mode</a>.</li>
+<li>Do not publish account email or tokens in setup images.</li>
+</ul>
+<h2>How to start</h2>
+<ol>
+<li>Confirm the system requirements on the official overview.</li>
+<li>Run the install command for your system.</li>
+<li>Open a new terminal if <code>grok</code> is not found.</li>
+<li>Change into a repository and start <code>grok</code>.</li>
+<li>Sign in with the method that matches the machine.</li>
+<li>Ask the agent to explain the repo.</li>
+<li>Point at one file with <code>@</code> and check the answer against the code.</li>
+</ol>
+<p>After that, move to a planned change rather than a large unreviewed edit.</p>
+<h2>Conclusion</h2>
+<p>To <strong>install Grok Build</strong> well, finish with a verified session: command found, sign-in done, repository explained, and one file checked by hand. That is enough to start. It is not enough to ship.</p>
+<p>Follow the official overview and keep credentials out of view.</p>
+<p>If you want a second pair of eyes on a first session, <u><strong>Get in touch</strong></u>.</p>
+<p>Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u></p>
+    </article>
+  </div>
+</body>
+</html>

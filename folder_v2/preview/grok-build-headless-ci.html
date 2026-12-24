@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Build Headless Mode for CI Scripts</title>
+  <meta name="description" content="Grok Build headless mode uses grok -p so you can run the agent in scripts and CI, with review and secret handling still in place.">
+  <style>
+:root {
+  --bg: #f6f3ee;
+  --paper: #fffdf9;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e0d6;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05);
+}
+.kicker {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2.1rem; margin-top: 0; }
+h2 { margin-top: 2rem; font-size: 1.45rem; }
+h3 { margin-top: 1.4rem; font-size: 1.15rem; }
+p, li { font-size: 1.05rem; }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0 8px;
+  background: #0b1220;
+}
+.caption, p:has(+ img), figcaption { color: var(--muted); }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+  background: #f3efe8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.note {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+}
+.card-list { list-style: none; padding: 0; margin: 0; }
+.card-list li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 12px;
+  background: white;
+}
+.card-list a { text-decoration: none; font-weight: 700; }
+.meta { color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a href="index.html">All articles</a> · <span>grok-build-headless-ci</span></div>
+    <article class="paper">
+      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
+      <h1>Running Grok Build Headless in CI and Scripts</h1>
+<p>Some tasks should not wait for you to open an interactive session. A repeated summary, a narrow check, or a script step can run without a full-screen terminal. <strong>Grok Build headless</strong> mode is the documented path for that: <code>grok -p</code>.</p>
+<p>This guide is for developers and freelancers who want the commands and the risks. The series overview is <a href="how-i-use-grok-build.html">how to use Grok Build</a>. Setup is in <a href="install-grok-build.html">install Grok Build</a>.</p>
+<h2>What Grok Build headless mode is for</h2>
+<p>Official docs say headless mode is ideal for scripts, automations, or integration into other apps. The basic form is <code>grok -p</code> followed by a prompt. Output can be plain text, JSON, or streaming JSON. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
+<p>The May 2026 launch note says headless mode allows running agents inside scripts and automations. It also describes ACP support for bots and orchestration apps. See the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
+<p>Use a <em>headless coding agent</em> only for a narrow job with a clear output. Do not hand a whole product rewrite to an unattended pipeline.</p>
+<h2>1. Call grok -p with one prompt and a known working directory</h2>
+<p>The first benefit is a single command that a script can run. Pass one prompt, and set the working directory when the script does not already start in the repository. Official headless docs list <code>-p</code>, <code>--cwd</code>, and output-format flags.</p>
+<p>In the illustration below, you can see a local PowerShell run of <code>grok -p</code> with a five-bullet summary and redacted token and host fields. The illustration is a local console example, not a live CI pipeline.</p>
+<p><img alt="Illustration of a local grok -p command returning a five-bullet repository summary" src="../images/05-headless-ci.webp" /></p>
+<p>Figure 1: Illustration of a headless read-only summary run with credentials redacted.</p>
+<p>For <em>grok build CI</em>, the command must be visible in the pipeline log, and the secrets must not be. Redact tokens, credentials, and hostnames before any image is published.</p>
+<h2>2. Choose an output format the next step can read</h2>
+<p>The second benefit is machine-readable output. Plain text is enough for a human log. JSON is useful when a later step must parse one object. Streaming JSON emits events as they arrive. Pick the format that matches the consumer.</p>
+<p>A parseable report is still a report. Someone, or a later check, has to decide what to do with a failure.</p>
+<p>Run the same prompt locally before you put it in CI. A local <code>grok -p</code> run shows whether the prompt is too wide, whether the working directory is wrong, and whether the output format matches the next script. Finding that on a laptop is cheaper than finding it in a red pipeline.</p>
+<p>Keep the prompt specific. “Explain this failure and name the files involved” is a better headless job than “fix the build.” The first job can return a report. The second job can start editing without a person in the loop.</p>
+<h2>3. Sign in for CI without a browser</h2>
+<p>The third benefit is unattended authentication. Official overview docs say CI and scripts can sign in with an API key in the environment. That is different from browser sign-in on a laptop.</p>
+<p>Store that key as a pipeline secret. Never print it. Real Python also notes browser sign-in on first launch, or an API key on headless machines. See <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python</a>.</p>
+<h2>4. Keep approval and updates under control</h2>
+<p>The fourth benefit is an explicit risk setting. Headless docs list <code>--always-approve</code>, which auto-approves tool executions. Treat that flag as dangerous on a repository that can change production files. A <em>grok build scripts</em> job that can edit and approve itself needs a tighter prompt, a narrower permission path, and a later human review.</p>
+<p>Official docs also recommend <code>--no-auto-update</code> in scripts, CI, or other automated environments, so a background update check does not disturb the run.</p>
+<p>ACP, started with <code>grok agent stdio</code>, is the documented path when you want an editor or a bot rather than a one-shot prompt.</p>
+<p>Headless sessions are saved, according to the official docs. You can resume or continue a session when a script needs more than one turn. Prefer one narrow prompt for CI. Multi-turn automation is harder to audit from a log.</p>
+<p>If the job only needs a summary, do not give the agent a reason to edit. A read-and-report prompt is easier to review than a silent patch in a pipeline. When edits are required, put the change on a branch and keep a person on the diff.</p>
+<p>A first CI job should also fail closed on missing credentials. If the API key is absent, the step should stop. It should not fall back to a personal login that happens to exist on a shared runner. Check the log for the command, the exit status, and the absence of secrets.</p>
+<p>Keep interactive plan review for product changes, and keep headless mode for repeated, narrow jobs. Mixing those two without a rule is how an unattended edit reaches a branch nobody meant to open. The interactive gate is covered in <a href="grok-build-plan-mode.html">Grok Build plan mode</a>.</p>
+<p>Document the allowed headless jobs in the repository, for example “summarize a failed test log” or “list TODO comments.” A written allow-list makes it harder for a later pipeline edit to turn a report step into an unattended rewrite. Review that list when the prompt or the permissions change.</p>
+<p>Start with a read-only job on a non-production branch. Confirm that the log shows the command, the working directory, and a clean exit. Only after that dry run should you consider a job that can edit files. A first automation step should be easy to stop and easy to audit. Keep the dry-run log with the pipeline change.</p>
+<h2>Limits and caveats</h2>
+<ul>
+<li>Headless mode can run without a person watching each tool call.</li>
+<li><code>--always-approve</code> increases that risk.</li>
+<li>A failed or partial run can still produce fluent text.</li>
+<li>Pipeline logs can leak secrets if you echo the environment.</li>
+<li>Business risk controls are covered in <a href="grok-build-for-business.html">Grok Build for business</a>.</li>
+</ul>
+<h2>How to start</h2>
+<ol>
+<li>Confirm interactive <code>grok</code> works in the repository.</li>
+<li>Write one narrow prompt with a clear finish line.</li>
+<li>Run <code>grok -p</code> locally first.</li>
+<li>Choose plain, JSON, or streaming JSON output.</li>
+<li>Add <code>--no-auto-update</code> in automation.</li>
+<li>Store the API key as a secret.</li>
+<li>Leave <code>--always-approve</code> off unless you have a reviewed reason.</li>
+<li>Read the log and the repository state after the first pipeline run.</li>
+</ol>
+<h2>Conclusion</h2>
+<p><strong>Grok Build headless</strong> mode is useful when the job is narrow, the output is defined, and the secret stays hidden. <code>grok -p</code> can put the agent in CI. It does not remove the need for review.</p>
+<p>If you want a second review of a headless job before it runs unattended, <u><strong>Get in touch</strong></u>.</p>
+<p>Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u></p>
+    </article>
+  </div>
+</body>
+</html>

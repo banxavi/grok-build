@@ -1,0 +1,10 @@
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+folder_v2/word/_png/
