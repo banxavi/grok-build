@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grok Build guide preview</title>
-  <meta name="description" content="Preview of the Grok Build SEO guide series.">
+  <title>Grok Build Guide Series</title>
+  <meta name="description" content="English guides for using Grok Build in the desktop app or terminal: install, plan mode, subagents, headless CI, landing pages, and business review.">
+  <meta property="og:title" content="Grok Build Guide Series">
+  <meta property="og:description" content="English guides for using Grok Build in the desktop app or terminal: install, plan mode, subagents, headless CI, landing pages, and business review.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Build Guide Series">
+  <meta name="twitter:description" content="English guides for using Grok Build in the desktop app or terminal: install, plan mode, subagents, headless CI, landing pages, and business review.">
   <style>
 :root {
   --bg: #f6f3ee;
@@ -71,6 +77,34 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
 .note {
   font-family: "Segoe UI", sans-serif;
   font-size: 13px;
@@ -96,8 +130,7 @@ code {
   <div class="wrap">
     <div class="topbar"><a href="index.html">All articles</a></div>
     <article class="paper">
-      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
-      <p class='kicker'>SEO preview</p><h1>Grok Build guide series</h1><p>Second-person guide drafts from <code>folder_v2</code>. Open any article to review layout, links, and illustrations.</p><ul class='card-list'><li><div class="kicker">Pillar</div><a href="how-i-use-grok-build.html">How to Use Grok Build to Build Products in Daily Work</a><p class="meta">How to use Grok Build to plan product work, review changes, and keep quality in check with a practical second-person guide.</p></li><li><div class="kicker">C1</div><a href="install-grok-build.html">How to Install Grok Build and Start From Scratch</a><p class="meta">Install Grok Build from scratch, sign in, open a repository, and confirm the grok command works before you plan a real change.</p></li><li><div class="kicker">C2</div><a href="grok-build-plan-mode.html">Grok Build Plan Mode: How to Review the Plan and the Diff</a><p class="meta">Grok Build plan mode lets you comment on a plan, approve it, and review each diff before you accept an AI coding change.</p></li><li><div class="kicker">C3</div><a href="grok-build-subagents.html">Grok Build Subagents: Splitting Large Tasks in Parallel</a><p class="meta">Grok Build subagents can split a large task in parallel, and worktrees keep those parallel edits from overwriting each other.</p></li><li><div class="kicker">C4</div><a href="grok-build-headless-ci.html">Running Grok Build Headless in CI and Scripts</a><p class="meta">Grok Build headless mode uses grok -p so you can run the agent in scripts and CI, with review and secret handling still in place.</p></li><li><div class="kicker">C5</div><a href="build-landing-page-with-grok-build.html">Building a Landing Page With Grok Build, From Brief to Demo</a><p class="meta">Build a landing page with Grok Build from a brief to a demo, with a plan gate, diff review, and a browser check before you share it.</p></li><li><div class="kicker">C6</div><a href="grok-build-for-business.html">Grok Build for Business: Benefits, Limits, and Risks to Control</a><p class="meta">Grok Build for business can speed technical work if you keep plan review, secret handling, and human approval in place.</p></li></ul>
+      <p class='kicker'>Grok Build guides</p><h1>Grok Build guide series</h1><ul class='card-list'><li><a href="how-i-use-grok-build.html">How to Use Grok Build to Build Products in Daily Work</a><p class="meta">How to use Grok Build in the desktop app or terminal: first session, plan review, subagents, headless CI, and the quality checks you still own.</p></li><li><a href="install-grok-build.html">How to Install Grok Build and Start From Scratch</a><p class="meta">Install Grok Build as a desktop app or CLI on macOS, Linux, or Windows, sign in, open a project, and confirm the agent can explain the repository.</p></li><li><a href="grok-build-plan-mode.html">Grok Build Plan Mode: How to Review the Plan and the Diff</a><p class="meta">Use Grok Build plan mode to comment on a plan, approve it, and review each diff before you accept an AI coding change in your own repository.</p></li><li><a href="grok-build-subagents.html">Grok Build Subagents: Splitting Large Tasks in Parallel</a><p class="meta">Grok Build subagents can split a large task in parallel, while git worktrees keep those parallel edits from overwriting each other in the repo.</p></li><li><a href="grok-build-headless-ci.html">Running Grok Build Headless in CI and Scripts</a><p class="meta">Grok Build headless mode uses grok -p so you can run the agent in scripts and CI, with review, secrets, and --no-auto-update still in place.</p></li><li><a href="build-landing-page-with-grok-build.html">Building a Landing Page With Grok Build, From Brief to Demo</a><p class="meta">Build a landing page with Grok Build from requirements to demo, with a plan gate, a diff review, and a browser check before you share the page.</p></li><li><a href="grok-build-for-business.html">Grok Build for Business: Benefits, Limits, and Risks to Control</a><p class="meta">Grok Build for business can speed technical work if you keep plan review, AGENTS.md rules, secret handling, and a human approval step in place.</p></li></ul>
     </article>
   </div>
 </body>

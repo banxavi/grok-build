@@ -1,19 +1,22 @@
 # Running Grok Build Headless in CI and Scripts
 
-Information last updated: 24/12/2026
+Information last updated: 24 December 2026
 
 ## Onpage
 
 | Field | Value |
 |---|---|
-| SEO title | Grok Build Headless Mode for CI Scripts |
-| Meta description | Grok Build headless mode uses grok -p so you can run the agent in scripts and CI, with review and secret handling still in place. |
+| SEO title | Grok Build Headless Mode for CI Scripts and Automation |
+| Meta description | Grok Build headless mode uses grok -p so you can run the agent in scripts and CI, with review, secrets, and --no-auto-update still in place. |
 | URL slug | grok-build-headless-ci |
 | H1 | Running Grok Build Headless in CI and Scripts |
 | Primary keyword | grok build headless |
 | Secondary keywords | grok -p; grok build CI; grok build scripts; headless coding agent |
 | Search intent | Informational / how-to |
 | Primary audience | Audience B: developers and freelancers |
+| Language | English |
+| Target market | Global |
+| Keyword location | Worldwide |
 | Voice | Second person guide |
 | Author | [NEEDS INPUT: author display name] |
 
@@ -25,11 +28,17 @@ Information last updated: 24/12/2026
 
 Some tasks should not wait for you to open an interactive session. A repeated summary, a narrow check, or a script step can run without a full-screen terminal. **Grok Build headless** mode is the documented path for that: `grok -p`.
 
-This guide is for developers and freelancers who want the commands and the risks. The series overview is [how to use Grok Build](how-i-use-grok-build). Setup is in [install Grok Build](install-grok-build).
+This guide is for developers and freelancers who want the commands and the risks. Beginners can stay in the desktop app for interactive work. Headless mode still needs the CLI. The same `grok -p` path works on macOS, Linux, WSL, and Windows after the CLI is installed. The series overview is [how to use Grok Build](how-i-use-grok-build). Setup is in [install Grok Build](install-grok-build).
 
 ## What Grok Build headless mode is for
 
 Official docs say headless mode is ideal for scripts, automations, or integration into other apps. The basic form is `grok -p` followed by a prompt. Output can be plain text, JSON, or streaming JSON. See the [Terminal UI overview](https://docs.x.ai/build/overview).
+
+Start with a read-only command you can paste:
+
+```bash
+grok --no-auto-update -p "Explain this codebase"
+```
 
 The May 2026 launch note says headless mode allows running agents inside scripts and automations. It also describes ACP support for bots and orchestration apps. See the [launch note](https://x.ai/news/grok-build-cli).
 
@@ -39,19 +48,24 @@ Use a *headless coding agent* only for a narrow job with a clear output. Do not 
 
 The first benefit is a single command that a script can run. Pass one prompt, and set the working directory when the script does not already start in the repository. Official headless docs list `-p`, `--cwd`, and output-format flags.
 
-In the illustration below, you can see a local PowerShell run of `grok -p` with a five-bullet summary and redacted token and host fields. The illustration is a local console example, not a live CI pipeline.
+In the figure below, you can see a PowerShell example of `grok -p` with a five-bullet summary and redacted token and host fields. The same command runs in a macOS or Linux terminal.
 
 `<Insert image here: 05-headless-ci.webp>`
 
-![Illustration of a local grok -p command returning a five-bullet repository summary](images/05-headless-ci.webp)
+![grok -p command returning a five-bullet repository summary](images/05-headless-ci.webp)
 
-Figure 1: Illustration of a headless read-only summary run with credentials redacted.
+Figure 1: Headless read-only summary run with credentials redacted.
 
 For *grok build CI*, the command must be visible in the pipeline log, and the secrets must not be. Redact tokens, credentials, and hostnames before any image is published.
 
 ## 2. Choose an output format the next step can read
 
 The second benefit is machine-readable output. Plain text is enough for a human log. JSON is useful when a later step must parse one object. Streaming JSON emits events as they arrive. Pick the format that matches the consumer.
+
+```bash
+grok -p "List TODO comments" --output-format json
+grok -p "Explain the architecture" --output-format streaming-json
+```
 
 A parseable report is still a report. Someone, or a later check, has to decide what to do with a failure.
 
@@ -63,7 +77,25 @@ Keep the prompt specific. “Explain this failure and name the files involved”
 
 The third benefit is unattended authentication. Official overview docs say CI and scripts can sign in with an API key in the environment. That is different from browser sign-in on a laptop.
 
+macOS / Linux / WSL:
+
+```bash
+export XAI_API_KEY="your-key"
+```
+
+Windows PowerShell:
+
+```powershell
+$env:XAI_API_KEY = "your-key"
+```
+
 Store that key as a pipeline secret. Never print it. Real Python also notes browser sign-in on first launch, or an API key on headless machines. See [Real Python](https://realpython.com/ref/ai-coding-tools/grok-build/).
+
+A first CI step can stay read-only:
+
+```bash
+grok --no-auto-update --cwd . -p "Summarize the failing test log. Do not edit files."
+```
 
 ## 4. Keep approval and updates under control
 
@@ -108,10 +140,6 @@ Start with a read-only job on a non-production branch. Confirm that the log show
 
 **Grok Build headless** mode is useful when the job is narrow, the output is defined, and the secret stays hidden. `grok -p` can put the agent in CI. It does not remove the need for review.
 
-If you want a second review of a headless job before it runs unattended, <u>**Get in touch**</u>.
-
-Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u>
-
 <!-- COPY END -->
 
 ---
@@ -120,18 +148,20 @@ Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u>
 
 | Claim | Source | Verified on |
 |---|---|---|
-| Headless mode uses `grok -p` for scripts and automation | https://docs.x.ai/build/overview ; https://x.ai/news/grok-build-cli | 24/12/2026 |
-| CI sign-in can use an API key | https://docs.x.ai/build/overview | 24/12/2026 |
-| Figure 1 is a labeled illustration of a local `grok -p` run | folder_v2/images/05-headless-ci.webp | 24/12/2026 |
+| Headless mode uses `grok -p` for scripts and automation | https://docs.x.ai/build/overview ; https://x.ai/news/grok-build-cli | 24 December 2026 |
+| Output formats include plain, json, and streaming-json; `--no-auto-update` is recommended in CI | https://docs.x.ai/build/cli/headless-scripting | 24 December 2026 |
+| CI sign-in can use an API key | https://docs.x.ai/build/overview | 24 December 2026 |
+| Figure 1 shows a `grok -p` run | folder_v2/images/05-headless-ci.webp | 24 December 2026 |
 
 ## QC
 
 - Plagiarism: not run. Please run SmallSEOTools or Copyscape before publishing. No percentage is claimed.
-- Word count: 1202 (body only; target 1,200–1,500)
-- Title characters: 39
-- Meta characters: 129
-- Emphasis check: bold 3, italic 3, underline 2
+- Word count: 1273 (body only; target 1,200–2,000)
+- Title characters: 54
+- Meta characters: 140
+- Emphasis check: bold 3, italic 3, underline 0
 - Voice: second person guide
-- Images: illustration 05
-- Remaining `[NEEDS INPUT]`: 2
+- Language and market: English, global / worldwide
+- Images: 05
+- Remaining `[NEEDS INPUT]`: 1 (author display name, not shown on the published page)
 - Redaction reminder: redact tokens, credentials, and hostnames

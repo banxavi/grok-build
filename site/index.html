@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Build Guide Series</title>
+  <meta name="description" content="English guides for using Grok Build in the desktop app or terminal: install, plan mode, subagents, headless CI, landing pages, and business review.">
+  <meta property="og:title" content="Grok Build Guide Series">
+  <meta property="og:description" content="English guides for using Grok Build in the desktop app or terminal: install, plan mode, subagents, headless CI, landing pages, and business review.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Build Guide Series">
+  <meta name="twitter:description" content="English guides for using Grok Build in the desktop app or terminal: install, plan mode, subagents, headless CI, landing pages, and business review.">
+  <style>
+:root {
+  --bg: #f6f3ee;
+  --paper: #fffdf9;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e0d6;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05);
+}
+.kicker {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2.1rem; margin-top: 0; }
+h2 { margin-top: 2rem; font-size: 1.45rem; }
+h3 { margin-top: 1.4rem; font-size: 1.15rem; }
+p, li { font-size: 1.05rem; }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0 8px;
+  background: #0b1220;
+}
+.caption, p:has(+ img), figcaption { color: var(--muted); }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+  background: #f3efe8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
+.note {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+}
+.card-list { list-style: none; padding: 0; margin: 0; }
+.card-list li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 12px;
+  background: white;
+}
+.card-list a { text-decoration: none; font-weight: 700; }
+.meta { color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a href="index.html">All articles</a></div>
+    <article class="paper">
+      <p class='kicker'>Grok Build guides</p><h1>Grok Build guide series</h1><ul class='card-list'><li><a href="how-i-use-grok-build.html">How to Use Grok Build to Build Products in Daily Work</a><p class="meta">How to use Grok Build in the desktop app or terminal: first session, plan review, subagents, headless CI, and the quality checks you still own.</p></li><li><a href="install-grok-build.html">How to Install Grok Build and Start From Scratch</a><p class="meta">Install Grok Build as a desktop app or CLI on macOS, Linux, or Windows, sign in, open a project, and confirm the agent can explain the repository.</p></li><li><a href="grok-build-plan-mode.html">Grok Build Plan Mode: How to Review the Plan and the Diff</a><p class="meta">Use Grok Build plan mode to comment on a plan, approve it, and review each diff before you accept an AI coding change in your own repository.</p></li><li><a href="grok-build-subagents.html">Grok Build Subagents: Splitting Large Tasks in Parallel</a><p class="meta">Grok Build subagents can split a large task in parallel, while git worktrees keep those parallel edits from overwriting each other in the repo.</p></li><li><a href="grok-build-headless-ci.html">Running Grok Build Headless in CI and Scripts</a><p class="meta">Grok Build headless mode uses grok -p so you can run the agent in scripts and CI, with review, secrets, and --no-auto-update still in place.</p></li><li><a href="build-landing-page-with-grok-build.html">Building a Landing Page With Grok Build, From Brief to Demo</a><p class="meta">Build a landing page with Grok Build from requirements to demo, with a plan gate, a diff review, and a browser check before you share the page.</p></li><li><a href="grok-build-for-business.html">Grok Build for Business: Benefits, Limits, and Risks to Control</a><p class="meta">Grok Build for business can speed technical work if you keep plan review, AGENTS.md rules, secret handling, and a human approval step in place.</p></li></ul>
+    </article>
+  </div>
+</body>
+</html>

@@ -1,19 +1,22 @@
 # Building a Landing Page With Grok Build, From Brief to Demo
 
-Information last updated: 24/12/2026
+Information last updated: 24 December 2026
 
 ## Onpage
 
 | Field | Value |
 |---|---|
-| SEO title | Build a Landing Page With Grok Build |
-| Meta description | Build a landing page with Grok Build from a brief to a demo, with a plan gate, diff review, and a browser check before you share it. |
+| SEO title | Build a Landing Page With Grok Build: Brief to Demo |
+| Meta description | Build a landing page with Grok Build from requirements to demo, with a plan gate, a diff review, and a browser check before you share the page. |
 | URL slug | build-landing-page-with-grok-build |
 | H1 | Building a Landing Page With Grok Build, From Brief to Demo |
 | Primary keyword | build landing page with grok build |
 | Secondary keywords | grok build website; AI landing page workflow; requirements to demo; grok build frontend |
 | Search intent | Mixed: informational how-to with commercial investigation |
 | Primary audience | Audience A: business owners and managers |
+| Language | English |
+| Target market | Global |
+| Keyword location | Worldwide |
 | Voice | Second person guide |
 | Author | [NEEDS INPUT: author display name] |
 
@@ -35,19 +38,30 @@ An *AI landing page workflow* starts with those constraints in the prompt and, w
 
 Write the brief in plain language before the session starts. Name the reader, the offer, the sections that must exist, and the claims that must not appear. If a figure is unknown, leave it out. A landing page that invents a result is worse than a shorter page that stays accurate.
 
-Decide what “demo” means. It means a page you can open, read, and compare with the brief. It does not mean a terminal summary, and it does not mean a promise that the page is ready for every visitor.
+Then start the session and ask for a plan before any page file changes. In the desktop app, open the project folder, press `Ctrl+I` or `Cmd+I`, switch to Plan with `Shift+Tab`, and paste the brief. In the CLI:
+
+```bash
+cd your-project
+grok
+```
+
+```text
+/plan Build a landing page from this brief. Required sections: hero, offer, checklist, contact. Do not invent quotes, numbers, or testimonials.
+```
+
+This path is *requirements to demo*. Decide what “demo” means. It means a page you can open, read, and compare with the brief. It does not mean a terminal summary, and it does not mean a promise that the page is ready for every visitor.
 
 ## 1. Turn the brief into a plan before sections are built
 
 The first benefit is a plan you can reject. For a multi-section page, use plan mode so the agent drafts steps before it edits product files. You can comment on a step that adds an unrequested claim or a section the brief does not need. See the [launch note](https://x.ai/news/grok-build-cli) and [Grok Build plan mode](grok-build-plan-mode).
 
-In the illustration below, you can see a plan for a README change and a comment that keeps the work inside one file. Use the same review habit on a landing-page brief.
+In the figure below, you can see a plan for a README change and a comment that keeps the work inside one file. Use the same review habit on a landing-page brief.
 
 `<Insert image here: 02-plan-mode.webp>`
 
-![Illustration of a Grok Build plan with a comment that limits the change to one file](images/02-plan-mode.webp)
+![Grok Build plan with a comment that limits the change to one file](images/02-plan-mode.webp)
 
-Figure 1: Illustration of a plan gate before product files change.
+Figure 1: Plan gate before product files change.
 
 For a manager, the outcome is fewer surprise sections. The caveat is that a plan can still include weak copy. Read the words, not only the step titles.
 
@@ -67,13 +81,13 @@ Parallel drafting can speed a wide page. It can also create inconsistent tone. S
 
 The fourth benefit is a real outcome check. A terminal summary is not a demo. Open the page, click the main path, and compare it with the brief.
 
-In the illustration below, you can see a local demo landing page with a headline, an acceptance list, and three review steps.
+In the figure below, you can see a demo landing page with a headline, an acceptance list, and three review steps.
 
 `<Insert image here: 08-final-product.webp>`
 
-![Illustration of a local demo landing page with an acceptance checklist in the browser](images/08-final-product.webp)
+![Demo landing page with an acceptance checklist in the browser](images/08-final-product.webp)
 
-Figure 2: Illustration of a browser preview used as the last demo check.
+Figure 2: Browser check used as the last demo step.
 
 During the browser check, read every heading and every call to action. Look for leftover placeholder text, broken links, and sections that were not in the brief. If the project has tests or a local preview command, run those as well. Real Python notes that the agent can run a test suite to check changes. A page can still look wrong after tests pass, so the browser check stays.
 
@@ -92,27 +106,23 @@ Share the demo only after the acceptance list is complete. If a stakeholder asks
 - The agent can invent marketing claims if the brief is thin. Forbid invented quotes and figures.
 - A page that renders is not proof of accessibility, performance, or legal accuracy.
 - Client logos and personal data must be redacted or removed before publication.
-- The figures in this guide are illustrations of the workflow.
 
 Business risk controls continue in [Grok Build for business](grok-build-for-business).
 
 ## How to start
 
 1. Write the brief: audience, offer, sections, and forbidden claims.
-2. Open the project and start `grok`.
-3. Ask for a plan, then comment on weak steps.
-4. Approve, then read the diff.
-5. Run any project checks that exist.
-6. Open the page in a browser and compare it with the brief.
-7. Correct copy and layout by hand where needed.
+2. Open the project in the desktop app, or run `cd your-project` and then `grok`.
+3. Enter plan mode and paste the brief. In the desktop app, use `Shift+Tab`. In the CLI, use `/plan`.
+4. In the desktop app, review the plan and click Build. In the CLI, comment with `c` on weak steps, then approve with `a`.
+5. Read the diff.
+6. Run any project checks that exist.
+7. Open the page in a browser and compare it with the brief.
+8. Correct copy and layout by hand where needed.
 
 ## Conclusion
 
 To **build a landing page with Grok Build**, move from requirements to a plan, from a plan to a reviewed diff, and from a diff to a browser check. That is a demo path. It is not a promise that the first generation is ready to send.
-
-If you want to walk through a brief before a demo build, <u>**Get in touch**</u>.
-
-Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u>
 
 <!-- COPY END -->
 
@@ -122,18 +132,19 @@ Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u>
 
 | Claim | Source | Verified on |
 |---|---|---|
-| Grok Build can read a repo, edit files, and run commands | https://realpython.com/ref/ai-coding-tools/grok-build/ ; https://docs.x.ai/build/overview | 24/12/2026 |
-| Plan mode allows approve, comment, or rewrite before execution | https://x.ai/news/grok-build-cli | 24/12/2026 |
-| Figures 1–2 are labeled illustrations | folder_v2/images | 24/12/2026 |
+| Grok Build can read a repo, edit files, and run commands | https://realpython.com/ref/ai-coding-tools/grok-build/ ; https://docs.x.ai/build/overview | 24 December 2026 |
+| Plan mode allows approve, comment, or rewrite before execution | https://x.ai/news/grok-build-cli | 24 December 2026 |
+| Figures 1–2 show the plan gate and the browser demo check | folder_v2/images | 24 December 2026 |
 
 ## QC
 
 - Plagiarism: not run. Please run SmallSEOTools or Copyscape before publishing. No percentage is claimed.
-- Word count: 1201 (body only; target 1,200–1,500)
-- Title characters: 36
-- Meta characters: 132
-- Emphasis check: bold 3, italic 3, underline 2
+- Word count: 1263 (body only; target 1,200–2,000)
+- Title characters: 51
+- Meta characters: 143
+- Emphasis check: bold 3, italic 4, underline 0
 - Voice: second person guide
-- Images: illustrations 02 and 08
-- Remaining `[NEEDS INPUT]`: 2
+- Language and market: English, global / worldwide
+- Images: 02 and 08
+- Remaining `[NEEDS INPUT]`: 1 (author display name, not shown on the published page)
 - Redaction reminder: redact client logos or data

@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install Grok Build and Start From Scratch</title>
-  <meta name="description" content="Install Grok Build from scratch, sign in, open a repository, and confirm the grok command works before you plan a real change.">
+  <title>Install Grok Build: Desktop App or CLI First Session</title>
+  <meta name="description" content="Install Grok Build as a desktop app or CLI on macOS, Linux, or Windows, sign in, open a project, and confirm the agent can explain the repository.">
+  <meta property="og:title" content="Install Grok Build: Desktop App or CLI First Session">
+  <meta property="og:description" content="Install Grok Build as a desktop app or CLI on macOS, Linux, or Windows, sign in, open a project, and confirm the agent can explain the repository.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Install Grok Build: Desktop App or CLI First Session">
+  <meta name="twitter:description" content="Install Grok Build as a desktop app or CLI on macOS, Linux, or Windows, sign in, open a project, and confirm the agent can explain the repository.">
   <style>
 :root {
   --bg: #f6f3ee;
@@ -71,6 +77,34 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
 .note {
   font-family: "Segoe UI", sans-serif;
   font-size: 13px;
@@ -94,65 +128,146 @@ code {
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar"><a href="index.html">All articles</a> · <span>install-grok-build</span></div>
+    <div class="topbar"><a href="index.html">All articles</a></div>
     <article class="paper">
-      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
       <h1>How to Install Grok Build and Start From Scratch</h1>
-<p>If you want to <strong>install Grok Build</strong>, aim for a working session inside a real repository. Setup is complete when the <code>grok</code> command starts, sign-in succeeds, and the agent can explain the project in front of it.</p>
-<p>This guide is for developers and freelancers who want a clean <em>grok build setup</em>. You will cover install, first launch, a first question, and the checks to run before a real edit. The wider method sits in <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
+<p>If you want to <strong>install Grok Build</strong>, aim for a working session inside a real repository. You can start in the desktop app or in the terminal. Setup is complete when sign-in succeeds and the agent can explain the project in front of it.</p>
+<p>This guide is for developers and freelancers anywhere who want a clean <em>grok build setup</em>. If you are new and do not want to use a command line, start with the desktop app. The CLI path stays here for terminal, SSH, and later script work. The wider method sits in <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
 <h2>What you need before you install</h2>
-<p>Official docs list three requirements: a supported system, a terminal with a project folder, and an account or API key for sign-in. On Windows, the docs say to use PowerShell or WSL. macOS and Linux are supported, with a glibc requirement on Linux. Alpine and other musl-based distributions are not supported. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
+<p>Official docs say Grok Build runs in two places: the Agents Window, a desktop app with an editor, and the Grok Build TUI, the <code>grok</code> command. They install separately, and you can use both on the same projects. See <a href="https://docs.grok.com/build/agents-window/help/getting-started/install">Download and install Grok Build</a>.</p>
+<p>For the desktop app, you need a supported computer and a Grok Build account. The quickstart lists macOS 12 or later and Windows 10 or later. Linux can use a package manager when one is available, or an AppImage or archive. See the <a href="https://docs.grok.com/build/agents-window/get-started/quickstart">quickstart</a>.</p>
+<p>For the CLI, official docs list a supported system, a terminal with a project folder, and a SpaceXSI account or API key for sign-in. macOS on Apple silicon or Intel is supported. Linux needs x86_64 or arm64 with glibc 2.28 or later. Alpine and other musl-based distributions are not supported. On Windows, the CLI docs say to use PowerShell or WSL. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
 <p>Keep the first project small and local. A repository you already understand makes it easier to judge whether the agent’s first summary is accurate.</p>
-<h2>1. How to install Grok Build and confirm the grok command</h2>
-<p>The first benefit of a documented install path is a short route from download to a command on <code>PATH</code>. Official docs provide an install command for macOS, Linux, and WSL, and a separate PowerShell command for Windows. On Windows, the current overview lists:</p>
-<p><code>irm https://x.ai/cli/unified/install.ps1 | iex</code></p>
-<p>After install, open a new terminal if the shell cannot find <code>grok</code>.</p>
-<p>Do not treat a successful download as proof that the tool is ready. Type <code>grok</code> only after you have changed into the project folder. That matches the documented start sequence: enter the project, then run the command.</p>
-<p>In the illustration below, you can see a Windows PowerShell window with the unified install command, a successful install message, the <code>grok</code> launch, and a signed-in session for <code>demo-app</code>.</p>
-<p><img alt="Illustration of a PowerShell window installing Grok Build and opening a signed-in grok session" src="../images/01-install-and-login.webp" /></p>
-<p>Figure 1: Illustration of install and first launch, with the account email redacted.</p>
+<h2>1. Install the desktop app if you want a visual first session</h2>
+<p>The first benefit of the desktop path is that you do not need to type install commands. Official docs list this sequence:</p>
+<ol>
+<li>Open the <a href="https://grok.com/product/download">download page</a>.</li>
+<li>Click the download button for your operating system.</li>
+<li>Open the downloaded file.</li>
+<li>Follow the install steps for your OS: on Mac, drag Grok Build into Applications; on Windows, run the installer; on Linux, use <code>apt</code> or <code>dnf</code> if available, or extract the AppImage or archive and run it.</li>
+<li>Open Grok Build from your applications menu or desktop.</li>
+<li>Sign in with your Grok Build account when prompted.</li>
+<li>Open a project folder with File &gt; Open Folder.</li>
+</ol>
+<p>After the folder is open, press <code>Ctrl+I</code>, or <code>Cmd+I</code> on a Mac, to open the Agent panel. Paste a first question:</p>
+<pre><code class="language-text">Explain this codebase. Point me to the main entry points, key modules, and anything I should read before making changes.
+</code></pre>
+<p>The agent searches the repository, reads files, and returns a summary. Check that summary against the files on disk. If it names the wrong entry point, stop and inspect the project yourself.</p>
+<p>When you want a visual review of many agents, open the Agents Window. In the editor, press <code>Ctrl+Shift+P</code>, or <code>Cmd+Shift+P</code> on a Mac, and run Open Agents Window. To return to the editor, run Open IDE from the same command palette. See <a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>.</p>
+<p>For a later change that spans more than one concern, press <code>Shift+Tab</code> in the agent input until you reach Plan. Review the plan, then click Build. After the agent edits files, read the diff view and reject anything you do not want. See <a href="https://docs.grok.com/build/agents-window/agent/plan-mode">plan mode</a>.</p>
+<p>The figures later in this series show the terminal surface. The desktop steps above are the path to use if you prefer windows, menus, and a diff panel.</p>
+<h2>2. How to install Grok Build and confirm the grok command</h2>
+<p>The first benefit of a documented install path is a short route from download to a command on <code>PATH</code>. Official docs provide one command for macOS, Linux, and WSL, and a separate PowerShell command for Windows. The current overview lists:</p>
+<p>macOS / Linux / WSL:</p>
+<pre><code class="language-bash">curl -fsSL https://x.ai/cli/unified/install.sh | bash
+</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code class="language-powershell">irm https://x.ai/cli/unified/install.ps1 | iex
+</code></pre>
+<p>Use the command that matches the machine. A <em>grok build macOS</em> setup and a <em>grok build Linux</em> setup both use the curl installer. After install, open a new terminal if the shell cannot find <code>grok</code>.</p>
+<p>Do not treat a successful download as proof that the tool is ready. Change into the project folder, then start the CLI:</p>
+<pre><code class="language-bash">cd your-project
+grok
+</code></pre>
+<p>That matches the documented start sequence: enter the project, then run the command.</p>
+<p>In the figure below, you can see a Windows PowerShell example of the unified install command, a successful install message, the <code>grok</code> launch, and a signed-in session for <code>demo-app</code>. The same sequence applies on macOS or Linux after the curl installer finishes.</p>
+<p><img alt="PowerShell window installing Grok Build and opening a signed-in grok session" src="../images/01-install-and-login.webp" /></p>
+<p>Figure 1: Install and first launch, with the account email redacted.</p>
 <p>If install fails, check the official overview again rather than guessing flags. Do not paste tokens into a published image.</p>
-<p>On Windows, follow the documented PowerShell path, or use WSL if that is already how you run project tools. Do not mix two installs in one first session. After the command is on <code>PATH</code>, close the old terminal and open a new one. That small step avoids a false failure when the current shell still has the old environment.</p>
+<p>On Windows, follow the documented PowerShell path, or use WSL if that is already how you run project tools. On macOS or Linux, use the documented curl installer. Do not mix two installs in one first session. After the command is on <code>PATH</code>, close the old terminal and open a new one. That small step avoids a false failure when the current shell still has the old environment.</p>
 <p>Keep the project folder ordinary. The agent needs a real directory with files it can read. An empty folder can start a session, but it cannot prove that repository reading works. Install against a project you can inspect by hand.</p>
-<h2>2. Sign in with the method that matches the machine</h2>
-<p>The second benefit is a sign-in path that fits the environment. On your own machine, first launch opens a browser, and the session stays signed in after that. On SSH or a remote machine, official docs describe device-code login with <code>grok login --device-auth</code>. For CI and scripts, they describe an API key in the environment. See the <a href="https://docs.x.ai/build/overview">overview</a>.</p>
+<h2>3. Sign in with the method that matches the machine</h2>
+<p>The second benefit is a sign-in path that fits the environment. On your own machine, first launch opens a browser, and the session stays signed in after that. You can also sign in later with <code>grok login</code> or <code>/login</code>. On SSH or a remote machine, official docs describe device-code login with <code>grok login --device-auth</code>. For CI and scripts, set an API key in the environment. See the <a href="https://docs.x.ai/build/overview">overview</a>.</p>
+<p>macOS / Linux / WSL:</p>
+<pre><code class="language-bash">export XAI_API_KEY=&quot;your-key&quot;
+</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code class="language-powershell">$env:XAI_API_KEY = &quot;your-key&quot;
+</code></pre>
 <p>For a freelancer, this split matters. Interactive <em>grok login</em> on a laptop is not the same as unattended sign-in on a build agent. Keep those paths separate so a local session does not depend on a pipeline secret, and a pipeline does not depend on a browser.</p>
 <p>The caveat is secret handling. An API key is a credential. Do not put it in a prompt, a commit, or a published image.</p>
-<h2>3. Ask one question that any repository can answer</h2>
-<p>The third benefit is a cheap proof that install, sign-in, and project access all work. Official docs suggest starting with a request to explain the repo. The agent reads the files it needs, shows each step, and returns a summary. After that, you can point at a file with <code>@</code> and ask for a walkthrough.</p>
+<h2>4. Ask one question that any repository can answer</h2>
+<p>The third benefit is a cheap proof that install, sign-in, and project access all work. Official docs suggest starting with a request that works in any repository:</p>
+<pre><code class="language-text">Explain this repo.
+</code></pre>
+<p>The agent reads the files it needs, shows each step, and returns a summary. After that, point it at a file with <code>@</code>:</p>
+<pre><code class="language-text">@README.md Walk me through this file.
+</code></pre>
 <p>Use that first answer as a reading test. If the summary names the wrong entry point or invents a folder, stop and inspect the repository yourself. A fluent answer is not the same as a correct one.</p>
 <p>This step also shows the <em>grok command</em> in its normal interactive form. Real Python describes the same tool as a terminal agent that reads the repository it is started in. See <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python</a>.</p>
 <p>Then pick one file you already know and ask for a walkthrough with <code>@</code>. If the answer matches the file, you have a second check. If it does not, stop. Setup is not finished while the agent is describing a different project from the one on disk.</p>
 <p>Only after those two checks should you consider a real edit. The next habit is plan review, covered in <a href="grok-build-plan-mode.html">Grok Build plan mode</a>.</p>
-<h2>4. Update the CLI before you build a habit around it</h2>
+<h2>5. Update the CLI before you build a habit around it</h2>
 <p>The fourth benefit is a single update path. Official docs say one command, <code>grok update</code>, updates Grok for interactive and headless use. Run that before you write setup notes for someone else, because flags and screens can change.</p>
-<p>Keep <code>/feedback</code> in mind. The May 2026 launch note asked users to send bugs and requests from inside the product. See the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
+<p>Inside a session, keep these daily commands nearby:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>Browse commands and shortcuts</td>
+</tr>
+<tr>
+<td><code>/login</code></td>
+<td>Sign in</td>
+</tr>
+<tr>
+<td><code>/resume</code></td>
+<td>Reopen a previous session</td>
+</tr>
+<tr>
+<td><code>/usage</code></td>
+<td>Check credit usage</td>
+</tr>
+<tr>
+<td><code>/feedback</code></td>
+<td>Send a bug or request</td>
+</tr>
+</tbody>
+</table>
+<p>Press <code>Ctrl+.</code> for the shortcut list, or <code>Ctrl+X</code> on Windows if <code>Ctrl+.</code> is unavailable. The May 2026 launch note asked users to send bugs and requests from inside the product. See the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
 <p>If the first session opens but the repository summary looks wrong, do not continue to a large edit. Recheck the folder you started in, confirm that <code>grok</code> is running inside the project, and ask the same question again. A clean setup is a verified reading of the code in front of you.</p>
 <h2>Limits and caveats</h2>
 <p>Install success does not mean the agent is safe to leave unsupervised.</p>
 <ul>
 <li>A first summary can be incomplete.</li>
 <li>Plan mode and diff review still matter before a real edit. See <a href="grok-build-plan-mode.html">Grok Build plan mode</a>.</li>
-<li>Windows users need PowerShell or WSL, as the docs state.</li>
+<li>The desktop app and the CLI install separately.</li>
+<li>Windows CLI users need PowerShell or WSL, as the docs state. The desktop app uses a Windows installer.</li>
+<li>Linux CLI users need glibc 2.28 or later. Alpine and other musl-based distributions are not supported.</li>
 <li>CI should not reuse a personal browser session. See <a href="grok-build-headless-ci.html">Grok Build headless mode</a>.</li>
 <li>Do not publish account email or tokens in setup images.</li>
 </ul>
 <h2>How to start</h2>
+<p>If you want the desktop app:</p>
+<ol>
+<li>Download Grok Build for your operating system.</li>
+<li>Install it, open it, and sign in.</li>
+<li>Use File &gt; Open Folder on a real project.</li>
+<li>Press <code>Ctrl+I</code>, or <code>Cmd+I</code> on a Mac, and paste the explain prompt.</li>
+<li>Check the summary against the files on disk.</li>
+<li>Use Plan mode and the diff view before you keep a real change.</li>
+</ol>
+<p>If you want the CLI:</p>
 <ol>
 <li>Confirm the system requirements on the official overview.</li>
-<li>Run the install command for your system.</li>
+<li>Run the install command for macOS, Linux, WSL, or Windows PowerShell.</li>
 <li>Open a new terminal if <code>grok</code> is not found.</li>
-<li>Change into a repository and start <code>grok</code>.</li>
+<li>Run <code>cd your-project</code>, then <code>grok</code>.</li>
 <li>Sign in with the method that matches the machine.</li>
-<li>Ask the agent to explain the repo.</li>
-<li>Point at one file with <code>@</code> and check the answer against the code.</li>
+<li>Paste <code>Explain this repo.</code></li>
+<li>Paste <code>@README.md Walk me through this file.</code> and check the answer against the code.</li>
+<li>Use <code>/help</code> if you need the command list.</li>
 </ol>
 <p>After that, move to a planned change rather than a large unreviewed edit.</p>
 <h2>Conclusion</h2>
-<p>To <strong>install Grok Build</strong> well, finish with a verified session: command found, sign-in done, repository explained, and one file checked by hand. That is enough to start. It is not enough to ship.</p>
+<p>To <strong>install Grok Build</strong> well, finish with a verified session: sign-in done, repository explained, and one file or summary checked by hand. The desktop app is enough for that first session. The CLI is the path for terminal, SSH, and scripts. Neither path is enough to ship.</p>
 <p>Follow the official overview and keep credentials out of view.</p>
-<p>If you want a second pair of eyes on a first session, <u><strong>Get in touch</strong></u>.</p>
-<p>Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u></p>
     </article>
   </div>
 </body>

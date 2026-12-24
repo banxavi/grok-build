@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use Grok Build: Daily Product Workflow Guide</title>
+  <meta name="description" content="How to use Grok Build in the desktop app or terminal: first session, plan review, subagents, headless CI, and the quality checks you still own.">
+  <meta property="og:title" content="How to Use Grok Build: Daily Product Workflow Guide">
+  <meta property="og:description" content="How to use Grok Build in the desktop app or terminal: first session, plan review, subagents, headless CI, and the quality checks you still own.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Use Grok Build: Daily Product Workflow Guide">
+  <meta name="twitter:description" content="How to use Grok Build in the desktop app or terminal: first session, plan review, subagents, headless CI, and the quality checks you still own.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Grok Build?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Grok Build is a coding agent that can run in a desktop app or in the terminal as the grok command. It can read a repository, edit files, run shell commands, and search the web. The CLI can also run headlessly or through ACP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you stay in control of the changes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you use the review path. In plan mode you can approve, comment, or request changes before product files are edited. After execution you still review the diff and the checks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Grok Build replace a developer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It can carry out technical work, but a person still sets the goal, reviews the result, and owns quality and risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you use Grok Build in CI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Official docs describe headless mode with grok -p for scripts and automation. CI sign-in can use an API key. Review and secret handling still belong in the pipeline design."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should a beginner start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install the desktop app if you do not want the CLI. Open a project folder, press Ctrl+I or Cmd+I, and ask the agent to explain the codebase. Use Plan mode before a multi-step change. The CLI path is cd your-project, grok, then Explain this repo."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #f6f3ee;
+  --paper: #fffdf9;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e0d6;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05);
+}
+.kicker {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2.1rem; margin-top: 0; }
+h2 { margin-top: 2rem; font-size: 1.45rem; }
+h3 { margin-top: 1.4rem; font-size: 1.15rem; }
+p, li { font-size: 1.05rem; }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0 8px;
+  background: #0b1220;
+}
+.caption, p:has(+ img), figcaption { color: var(--muted); }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+  background: #f3efe8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
+.note {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+}
+.card-list { list-style: none; padding: 0; margin: 0; }
+.card-list li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 12px;
+  background: white;
+}
+.card-list a { text-decoration: none; font-weight: 700; }
+.meta { color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a href="index.html">All articles</a></div>
+    <article class="paper">
+      <h1>How to Use Grok Build to Build Products in Daily Work</h1>
+<p>You can use <strong>Grok Build</strong> when you need an <em>AI coding agent</em> that reads a repository, edits files, runs commands, and searches the web. You can do that in a desktop app or in a terminal. The practical question is not whether the tool can type code. The question is whether you can keep speed, cost, risk, and quality under control while you still own the product.</p>
+<p>This guide covers the <em>grok build workflow</em>. You will see what the tool is, how to start in the desktop UI or the CLI, and which limits to keep in view. Setup, plan review, parallel work, automation, a product demo path, and business risks each have a dedicated article.</p>
+<h2>What Grok Build is, and where it sits in your day</h2>
+<p>Grok Build is a coding agent with two official surfaces. The desktop app gives you an editor and the Agents Window. The <em>grok build CLI</em> starts with the <code>grok</code> command inside a repository. Both can inspect a project, change files, and run commands. Official docs say the two surfaces install separately and can be used on the same projects. See <a href="https://docs.grok.com/build/agents-window/help/getting-started/install">Download and install Grok Build</a> and the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
+<p>The CLI can also run headlessly in scripts, or through the Agent Client Protocol in other apps. The desktop app is the easier first surface if you do not want to start in a terminal.</p>
+<p>For a business owner, that description matters because the work stays inside the project you already have. The agent is not a separate website builder that lives outside your files. For a developer, it matters because the session starts where the code already lives.</p>
+<p>Treat Grok Build as a helper that proposes and carries out technical work. You still decide the goal, review the plan, and accept or reject the result.</p>
+<p>If you have not installed it yet, start with <a href="install-grok-build.html">how to install Grok Build</a>.</p>
+<h2>First session in the desktop app</h2>
+<p>If you are new to coding agents, start here. Install the desktop app, sign in, and open a real project with File &gt; Open Folder. Then press <code>Ctrl+I</code>, or <code>Cmd+I</code> on a Mac, to open the Agent panel. See the <a href="https://docs.grok.com/build/agents-window/get-started/quickstart">quickstart</a>.</p>
+<p>Paste this first question:</p>
+<pre><code class="language-text">Explain this codebase. Point me to the main entry points, key modules, and anything I should read before making changes.
+</code></pre>
+<p>Read the answer against the files on disk. If the summary is accurate, you can ask for a small, reviewable change. Watch the diff view as edits appear. Reject anything you do not want.</p>
+<p>Use Ask when you want answers without file edits. Press <code>Shift+Tab</code> in the agent input, or use the mode picker, to move between Agent, Ask, and Plan. Use Plan when the change is unclear or wide. After you review the plan, click Build. See <a href="https://docs.grok.com/build/agents-window/help/ai-features/agent">Agent mode</a> and <a href="https://docs.grok.com/build/agents-window/agent/plan-mode">plan mode</a>.</p>
+<p>To manage several agents in one place, press <code>Ctrl+Shift+P</code>, or <code>Cmd+Shift+P</code> on a Mac, and run Open Agents Window. Run Open IDE when you want the classic editor again. See <a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>.</p>
+<h2>First session: commands you can paste</h2>
+<p>If you prefer the terminal, open a real repository and start the CLI:</p>
+<pre><code class="language-bash">cd your-project
+grok
+</code></pre>
+<p>Then paste the two checks from the official overview:</p>
+<pre><code class="language-text">Explain this repo.
+</code></pre>
+<pre><code class="language-text">@README.md Walk me through this file.
+</code></pre>
+<p>If those answers match the project on disk, the session is ready for a planned change. Inside the session, <code>Shift+Tab</code> cycles modes: Agent, Plan, Ask, Auto when available, then Always-approve. Use Ask when you want answers without file edits. Use Plan when the change is unclear or wide. Leave Always-approve off until you have a reviewed reason.</p>
+<p>Keep these session commands nearby: <code>/help</code>, <code>/plan</code>, <code>/view-plan</code>, <code>/resume</code>, <code>/usage</code>, and <code>/login</code>. Press <code>Ctrl+.</code> for shortcuts, or <code>Ctrl+X</code> on Windows if needed.</p>
+<h2>1. Keep control with grok build plan mode and review</h2>
+<p>The first benefit is control before execution. In plan mode, Grok Build explores the codebase and drafts a plan for approval before it edits product files. Official docs say only Markdown can be edited until you approve. You can approve the plan, comment on a line or range, request changes, or leave the review screen. The May 2026 product note also states that, after a plan is approved, each change appears as a diff. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a> and the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
+<p>In business terms, this is a review gate. You can stop a wrong approach before it spreads across many files. That reduces rework risk. It does not remove the need for a human decision.</p>
+<p>In the figure below, you can see a plan-mode screen with a five-step README plan and a comment on step 4 that keeps changes inside <code>README.md</code>.</p>
+<p><img alt="Grok Build plan-mode screen with a five-step README plan and a comment on step 4" src="images/02-plan-mode.webp" /></p>
+<p>Figure 1: Plan mode with a step comment before any product file is edited.</p>
+<p>The caveat is important. Plan mode gates file-edit tools. Official docs also note that shell commands can still write through redirection. Watch the session. Do not treat plan approval as a guarantee that every later change is correct.</p>
+<p>A fuller walkthrough is in <a href="grok-build-plan-mode.html">Grok Build plan mode and diff review</a>.</p>
+<h2>2. Split large tasks instead of forcing one long pass</h2>
+<p>The second benefit is parallel work. For larger tasks, Grok Build can delegate work to subagents that run at the same time. Official notes also describe worktree integration, so a subagent can work in its own checkout. That isolation exists so parallel agents do not overwrite each other’s files. See the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
+<p>For a manager, the useful outcome is clearer ownership of a large change. Research, implementation, and checking can move on separate tracks, then return to one review. For a developer, the useful detail is that a worktree is a real git checkout, and changes still land through ordinary git.</p>
+<p>Do not assume that parallel work is always the right choice. A small, clear edit is often faster as one session. Parallel work also creates more output to review. If you skip that review, you have only moved the risk.</p>
+<p>Read the dedicated piece on <a href="grok-build-subagents.html">Grok Build subagents</a>.</p>
+<h2>3. Reuse project rules instead of repeating the same instructions</h2>
+<p>The third benefit is shared context. Grok Build reads <code>AGENTS.md</code>. Official docs describe project rules as Markdown files loaded for sessions in a directory tree. You can put coding conventions, build commands, and architecture notes there, so you do not restate them in every prompt. A short starter file is enough:</p>
+<pre><code class="language-markdown"># Project rules
+
+- Stay read-only until the plan is approved.
+- Never invent facts, quotes, or numbers.
+- Run the project's tests after a change.
+- Keep secrets out of prompts and commits.
+</code></pre>
+<p>After you save <code>AGENTS.md</code> at the repo root, run <code>grok inspect</code> to confirm that Grok found the file. The product also extends through skills, plugins, hooks, subagents, and MCP. Real Python notes that it can pick up Claude Code style config, including <code>CLAUDE.md</code>, skills, and hooks. See <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python’s Grok Build note</a> and the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
+<p>For a business, reusable rules are a quality and handover issue. A new session should start from the same constraints as the last one. For a freelancer, the same files travel with the repository.</p>
+<p>Rules help. They do not enforce correctness by themselves. Official docs say short, specific instructions are followed more reliably than long ones. You still review the result.</p>
+<p>Business readers can continue with <a href="grok-build-for-business.html">Grok Build for business</a>.</p>
+<h2>4. Ask the agent to check its own changes</h2>
+<p>The fourth benefit is verification inside the same session. Real Python states that the agent can run the test suite to check its changes. You can also point it at a file with <code>@path</code> when you want a narrow explanation or edit. See <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python</a> and the <a href="https://docs.x.ai/build/overview">overview</a>.</p>
+<p>For a manager, an automatic test run is a cost and risk control. A failing suite is a stop signal before a demo or a merge. For a developer, it is a faster loop than switching tools by hand after every edit.</p>
+<p>In the figure below, you can see a test-run screen with the prompt, a <code>node --test</code> command, three passing checks, and a caveat that passing tests are not a full quality guarantee.</p>
+<p><img alt="Grok Build test-run screen showing three passing smoke checks and a quality caveat" src="images/06-test-run.webp" /></p>
+<p>Figure 2: Agent test run with a visible result summary and a review caveat.</p>
+<p>Passing tests are not proof of complete quality or security. Tests only cover what they assert. Read the diff, and correct mistakes by hand when the result is wrong.</p>
+<h2>5. Use the same agent in scripts when the task repeats</h2>
+<p>The fifth benefit is less repetitive work in automation. Headless mode, <code>grok -p</code>, is documented for scripts, bots, and other machine-friendly tasks. The same agent can also run through ACP when you want an editor integration or a small orchestration app. See the <a href="https://docs.x.ai/build/overview">overview</a>.</p>
+<p>For a business, a repeated check or summary can move into the pipeline instead of waiting for someone to open a terminal. For a developer, the useful habit is to keep the prompt narrow and to treat the output as a report that still needs an owner.</p>
+<p>Headless runs can be given <code>--always-approve</code>. Treat that flag as a risk setting. Automation without a review path can spread a bad change quickly.</p>
+<p>Details are in <a href="grok-build-headless-ci.html">running Grok Build headless in CI</a>.</p>
+<h2>What a finished result still has to show</h2>
+<p>A feature list is not a product. Judge the work by the outcome a person can open: a page, a script, a passing check, or a reviewed diff. The official docs explain capabilities. The figures in this guide show how those capabilities fit into a workflow.</p>
+<p>In the figure below, you can see a demo landing page in a browser with a headline, an acceptance list, and three workflow steps.</p>
+<p><img alt="Demo landing page in a browser with an acceptance checklist" src="images/08-final-product.webp" /></p>
+<p>Figure 3: Browser check on a demo page before you share it.</p>
+<p>If your deliverable is a website or landing page, follow <a href="build-landing-page-with-grok-build.html">building a landing page with Grok Build</a>. If your deliverable is something else, use the same review loop on that product.</p>
+<h2>Limits and caveats</h2>
+<p>Do not treat Grok Build as a replacement for a developer or for a business owner’s judgment. The agent can edit files and run commands. It can also misunderstand a requirement, follow a weak plan, or produce a change that looks tidy and still fails a real check.</p>
+<p>Keep these limits in every session:</p>
+<ul>
+<li>Review the plan when the task is ambiguous or high impact.</li>
+<li>Read diffs before you accept a change.</li>
+<li>Run, or ask the agent to run, the project’s checks.</li>
+<li>Keep secrets, tokens, and client data out of prompts and published images.</li>
+</ul>
+<p>This series states no before-and-after numbers.</p>
+<p>The May 2026 launch note described the product as an early beta at that time. Current docs describe both the desktop Agents Window and the terminal UI as current product surfaces. Date any status remark to its source. This series does not use speed claims, rankings, prices, or subscription details.</p>
+<h2>How to start</h2>
+<p>Keep the first session small.</p>
+<ol>
+<li>Install Grok Build and open a real repository. The setup path is in <a href="install-grok-build.html">install Grok Build</a>.</li>
+<li>If you want the desktop app, use File &gt; Open Folder, press <code>Ctrl+I</code> or <code>Cmd+I</code>, and paste the explain prompt.</li>
+<li>If you want the CLI, run <code>cd your-project</code>, then <code>grok</code>, and paste <code>Explain this repo.</code>, then <code>@README.md Walk me through this file.</code></li>
+<li>Switch to plan mode with <code>Shift+Tab</code> for any change that touches more than one concern. In the CLI you can also use <code>/plan</code>.</li>
+<li>In the desktop app, review the plan and click Build. In the CLI, comment with <code>c</code>, request changes with <code>s</code>, or approve with <code>a</code>.</li>
+<li>Review the diff, then run the project’s tests.</li>
+<li>Only after that loop feels stable, consider subagents or <code>grok -p</code>.</li>
+</ol>
+<p>Official docs support a desktop app on macOS, Windows, and Linux, and a CLI on macOS, glibc-based Linux, and Windows through PowerShell or WSL. First launch asks you to sign in. Remote and CI sign-in use different methods, which the setup and headless articles cover.</p>
+<h2>Conclusion</h2>
+<p><strong>Grok Build</strong> is useful when it stays inside a reviewable workflow: plan, change, diff, and check. The business value is faster technical progress with a visible gate. You can run that loop in the desktop app or in the terminal. The developer value is an agent that can read the repo, follow project rules, and work in interactive or headless mode.</p>
+<p>Use the figures as a map of the steps. Then run the same loop on your own repository and review every result yourself.</p>
+<h2>FAQ</h2>
+<h3>What is Grok Build?</h3>
+<p>Grok Build is a coding agent that can run in a desktop app or in the terminal as the <code>grok</code> command. It can read a repository, edit files, run shell commands, and search the web. The CLI can also run headlessly or through ACP.</p>
+<h3>Do you stay in control of the changes?</h3>
+<p>Yes, if you use the review path. In plan mode you can approve, comment, or request changes before product files are edited. After execution you still review the diff and the checks.</p>
+<h3>Can Grok Build replace a developer?</h3>
+<p>No. It can carry out technical work, but a person still sets the goal, reviews the result, and owns quality and risk.</p>
+<h3>Can you use Grok Build in CI?</h3>
+<p>Yes. Official docs describe headless mode with <code>grok -p</code> for scripts and automation. CI sign-in can use an API key. You still keep review and secret handling in the pipeline design.</p>
+<h3>Where should a beginner start?</h3>
+<p>Install the desktop app if you do not want the CLI. Open a project folder, press Ctrl+I or Cmd+I, and ask the agent to explain the codebase. Use Plan mode before a multi-step change. The CLI path is cd your-project, grok, then Explain this repo.</p>
+    </article>
+  </div>
+</body>
+</html>

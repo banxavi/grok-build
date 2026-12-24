@@ -4,7 +4,7 @@ import re
 
 import markdown
 
-ROOT = pathlib.Path(r"C:\Users\ASUS\Desktop\local\seo-content\grok-build\folder_v2")
+ROOT = pathlib.Path(__file__).resolve().parent
 PREVIEW = ROOT / "preview"
 PREVIEW.mkdir(exist_ok=True)
 
@@ -86,6 +86,34 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
 .note {
   font-family: "Segoe UI", sans-serif;
   font-size: 13px;
@@ -121,10 +149,20 @@ def prepare_copy(copy):
     return copy
 
 
-def page(title, description, body, current_slug=None):
+def extract_faq_schema(text):
+    match = re.search(
+        r"## FAQ schema JSON-LD \(outside the copy block\)\s*```json\s*(.*?)\s*```",
+        text,
+        re.S,
+    )
+    return match.group(1).strip() if match else ""
+
+
+def page(title, description, body, current_slug=None, schema=""):
     nav = ['<a href="index.html">All articles</a>']
-    if current_slug:
-        nav.append(f"<span>{html.escape(current_slug)}</span>")
+    schema_tag = (
+        f'  <script type="application/ld+json">\n{schema}\n  </script>\n' if schema else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -132,13 +170,18 @@ def page(title, description, body, current_slug=None):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
-  <style>{CSS}</style>
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(description)}">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{html.escape(title)}">
+  <meta name="twitter:description" content="{html.escape(description)}">
+{schema_tag}  <style>{CSS}</style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">{' · '.join(nav)}</div>
     <article class="paper">
-      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
       {body}
     </article>
   </div>
@@ -158,23 +201,24 @@ for filename, label in ARTICLES:
     copy = prepare_copy(copy)
     body = markdown.markdown(copy, extensions=["extra", "sane_lists"])
     (PREVIEW / f"{slug}.html").write_text(
-        page(title, description, body, slug), encoding="utf-8"
+        page(title, description, body, slug, extract_faq_schema(text)), encoding="utf-8"
     )
     cards.append(
-        f'<li><div class="kicker">{html.escape(label)}</div>'
-        f'<a href="{slug}.html">{html.escape(h1)}</a>'
+        f'<li><a href="{slug}.html">{html.escape(h1)}</a>'
         f'<p class="meta">{html.escape(description)}</p></li>'
     )
 
 index_body = (
-    "<p class='kicker'>SEO preview</p>"
+    "<p class='kicker'>Grok Build guides</p>"
     "<h1>Grok Build guide series</h1>"
-    "<p>Second-person guide drafts from <code>folder_v2</code>. "
-    "Open any article to review layout, links, and illustrations.</p>"
     f"<ul class='card-list'>{''.join(cards)}</ul>"
 )
 (PREVIEW / "index.html").write_text(
-    page("Grok Build guide preview", "Preview of the Grok Build SEO guide series.", index_body),
+    page(
+        "Grok Build Guide Series",
+        "English guides for using Grok Build in the desktop app or terminal: install, plan mode, subagents, headless CI, landing pages, and business review.",
+        index_body,
+    ),
     encoding="utf-8",
 )
 print(PREVIEW / "index.html")

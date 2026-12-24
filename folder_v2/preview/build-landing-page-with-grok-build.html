@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Build a Landing Page With Grok Build</title>
-  <meta name="description" content="Build a landing page with Grok Build from a brief to a demo, with a plan gate, diff review, and a browser check before you share it.">
+  <title>Build a Landing Page With Grok Build: Brief to Demo</title>
+  <meta name="description" content="Build a landing page with Grok Build from requirements to demo, with a plan gate, a diff review, and a browser check before you share the page.">
+  <meta property="og:title" content="Build a Landing Page With Grok Build: Brief to Demo">
+  <meta property="og:description" content="Build a landing page with Grok Build from requirements to demo, with a plan gate, a diff review, and a browser check before you share the page.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Build a Landing Page With Grok Build: Brief to Demo">
+  <meta name="twitter:description" content="Build a landing page with Grok Build from requirements to demo, with a plan gate, a diff review, and a browser check before you share the page.">
   <style>
 :root {
   --bg: #f6f3ee;
@@ -71,6 +77,34 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
 .note {
   font-family: "Segoe UI", sans-serif;
   font-size: 13px;
@@ -94,9 +128,8 @@ code {
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar"><a href="index.html">All articles</a> · <span>build-landing-page-with-grok-build</span></div>
+    <div class="topbar"><a href="index.html">All articles</a></div>
     <article class="paper">
-      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
       <h1>Building a Landing Page With Grok Build, From Brief to Demo</h1>
 <p>A business demo fails when the page looks finished and the brief was never checked. If you <strong>build a landing page with Grok Build</strong>, start from requirements, keep a plan gate, and open the result in a browser before you call it a demo.</p>
 <p>This guide is for owners and managers who want a visible outcome, with enough workflow detail for the person doing the build. The series overview is <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
@@ -104,12 +137,18 @@ code {
 <p>Grok Build can read a repository, edit files, and run commands. That does not write the business brief for you. You still need the audience, the offer, the required sections, and the facts that must not be invented. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a> and <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python</a>.</p>
 <p>An <em>AI landing page workflow</em> starts with those constraints in the prompt and, where you have them, in <code>AGENTS.md</code>. The agent can then work inside the project. You still own the claims on the page.</p>
 <p>Write the brief in plain language before the session starts. Name the reader, the offer, the sections that must exist, and the claims that must not appear. If a figure is unknown, leave it out. A landing page that invents a result is worse than a shorter page that stays accurate.</p>
-<p>Decide what “demo” means. It means a page you can open, read, and compare with the brief. It does not mean a terminal summary, and it does not mean a promise that the page is ready for every visitor.</p>
+<p>Then start the session and ask for a plan before any page file changes. In the desktop app, open the project folder, press <code>Ctrl+I</code> or <code>Cmd+I</code>, switch to Plan with <code>Shift+Tab</code>, and paste the brief. In the CLI:</p>
+<pre><code class="language-bash">cd your-project
+grok
+</code></pre>
+<pre><code class="language-text">/plan Build a landing page from this brief. Required sections: hero, offer, checklist, contact. Do not invent quotes, numbers, or testimonials.
+</code></pre>
+<p>This path is <em>requirements to demo</em>. Decide what “demo” means. It means a page you can open, read, and compare with the brief. It does not mean a terminal summary, and it does not mean a promise that the page is ready for every visitor.</p>
 <h2>1. Turn the brief into a plan before sections are built</h2>
 <p>The first benefit is a plan you can reject. For a multi-section page, use plan mode so the agent drafts steps before it edits product files. You can comment on a step that adds an unrequested claim or a section the brief does not need. See the <a href="https://x.ai/news/grok-build-cli">launch note</a> and <a href="grok-build-plan-mode.html">Grok Build plan mode</a>.</p>
-<p>In the illustration below, you can see a plan for a README change and a comment that keeps the work inside one file. Use the same review habit on a landing-page brief.</p>
-<p><img alt="Illustration of a Grok Build plan with a comment that limits the change to one file" src="../images/02-plan-mode.webp" /></p>
-<p>Figure 1: Illustration of a plan gate before product files change.</p>
+<p>In the figure below, you can see a plan for a README change and a comment that keeps the work inside one file. Use the same review habit on a landing-page brief.</p>
+<p><img alt="Grok Build plan with a comment that limits the change to one file" src="../images/02-plan-mode.webp" /></p>
+<p>Figure 1: Plan gate before product files change.</p>
 <p>For a manager, the outcome is fewer surprise sections. The caveat is that a plan can still include weak copy. Read the words, not only the step titles.</p>
 <h2>2. Review the frontend diff like any other product change</h2>
 <p>The second benefit is a reviewable <em>grok build frontend</em> change. After approval, read the diff. Look for invented testimonials, fake numbers, and layout edits that ignore the brief.</p>
@@ -119,9 +158,9 @@ code {
 <p>Parallel drafting can speed a wide page. It can also create inconsistent tone. Still do one pass for voice and facts.</p>
 <h2>4. Open the finished page in a browser before you call it a demo</h2>
 <p>The fourth benefit is a real outcome check. A terminal summary is not a demo. Open the page, click the main path, and compare it with the brief.</p>
-<p>In the illustration below, you can see a local demo landing page with a headline, an acceptance list, and three review steps.</p>
-<p><img alt="Illustration of a local demo landing page with an acceptance checklist in the browser" src="../images/08-final-product.webp" /></p>
-<p>Figure 2: Illustration of a browser preview used as the last demo check.</p>
+<p>In the figure below, you can see a demo landing page with a headline, an acceptance list, and three review steps.</p>
+<p><img alt="Demo landing page with an acceptance checklist in the browser" src="../images/08-final-product.webp" /></p>
+<p>Figure 2: Browser check used as the last demo step.</p>
 <p>During the browser check, read every heading and every call to action. Look for leftover placeholder text, broken links, and sections that were not in the brief. If the project has tests or a local preview command, run those as well. Real Python notes that the agent can run a test suite to check changes. A page can still look wrong after tests pass, so the browser check stays.</p>
 <p>Then correct copy by hand where the voice is off or a fact is missing. That hand pass is part of the workflow. The agent can draft. You still publish only what you can stand behind.</p>
 <p>Keep a short acceptance list for the demo: the required sections are present, the offer matches the brief, no invented quote or number appears, and the main button or contact path works. If one item fails, the page is not ready to share, even if the layout looks complete.</p>
@@ -133,23 +172,21 @@ code {
 <li>The agent can invent marketing claims if the brief is thin. Forbid invented quotes and figures.</li>
 <li>A page that renders is not proof of accessibility, performance, or legal accuracy.</li>
 <li>Client logos and personal data must be redacted or removed before publication.</li>
-<li>The figures in this guide are illustrations of the workflow.</li>
 </ul>
 <p>Business risk controls continue in <a href="grok-build-for-business.html">Grok Build for business</a>.</p>
 <h2>How to start</h2>
 <ol>
 <li>Write the brief: audience, offer, sections, and forbidden claims.</li>
-<li>Open the project and start <code>grok</code>.</li>
-<li>Ask for a plan, then comment on weak steps.</li>
-<li>Approve, then read the diff.</li>
+<li>Open the project in the desktop app, or run <code>cd your-project</code> and then <code>grok</code>.</li>
+<li>Enter plan mode and paste the brief. In the desktop app, use <code>Shift+Tab</code>. In the CLI, use <code>/plan</code>.</li>
+<li>In the desktop app, review the plan and click Build. In the CLI, comment with <code>c</code> on weak steps, then approve with <code>a</code>.</li>
+<li>Read the diff.</li>
 <li>Run any project checks that exist.</li>
 <li>Open the page in a browser and compare it with the brief.</li>
 <li>Correct copy and layout by hand where needed.</li>
 </ol>
 <h2>Conclusion</h2>
 <p>To <strong>build a landing page with Grok Build</strong>, move from requirements to a plan, from a plan to a reviewed diff, and from a diff to a browser check. That is a demo path. It is not a promise that the first generation is ready to send.</p>
-<p>If you want to walk through a brief before a demo build, <u><strong>Get in touch</strong></u>.</p>
-<p>Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u></p>
     </article>
   </div>
 </body>

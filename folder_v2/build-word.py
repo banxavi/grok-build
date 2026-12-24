@@ -342,12 +342,11 @@ def build_one(md_name: str, label: str) -> pathlib.Path:
     configure_doc(doc)
 
     kicker = doc.add_paragraph()
-    run = kicker.add_run(f"{label}  ·  Word review copy  ·  folder_v2")
+    run = kicker.add_run(f"{label}  ·  Grok Build guide  ·  folder_v2")
     set_run_font(run, size=10, italic=True, color=RGBColor(0x57, 0x53, 0x4E))
     add_note(
         doc,
-        "Figures are labeled illustrations, not live product screenshots. "
-        "Author name and CTA contact remain [NEEDS INPUT].",
+        "Author display name is still unset and is not shown on the published pages.",
     )
 
     render_markdown(doc, before)

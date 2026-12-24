@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grok Build Subagents for Large Tasks</title>
-  <meta name="description" content="Grok Build subagents can split a large task in parallel, and worktrees keep those parallel edits from overwriting each other.">
+  <title>Grok Build Subagents: Split Large Tasks in Parallel</title>
+  <meta name="description" content="Grok Build subagents can split a large task in parallel, while git worktrees keep those parallel edits from overwriting each other in the repo.">
+  <meta property="og:title" content="Grok Build Subagents: Split Large Tasks in Parallel">
+  <meta property="og:description" content="Grok Build subagents can split a large task in parallel, while git worktrees keep those parallel edits from overwriting each other in the repo.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Build Subagents: Split Large Tasks in Parallel">
+  <meta name="twitter:description" content="Grok Build subagents can split a large task in parallel, while git worktrees keep those parallel edits from overwriting each other in the repo.">
   <style>
 :root {
   --bg: #f6f3ee;
@@ -71,6 +77,34 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
 .note {
   font-family: "Segoe UI", sans-serif;
   font-size: 13px;
@@ -94,28 +128,34 @@ code {
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar"><a href="index.html">All articles</a> · <span>grok-build-subagents</span></div>
+    <div class="topbar"><a href="index.html">All articles</a></div>
     <article class="paper">
-      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
       <h1>Grok Build Subagents: Splitting Large Tasks in Parallel</h1>
 <p>A large refactor, a wide bug hunt, or a multi-area feature can stall if one session tries to hold every file in view. <strong>Grok Build subagents</strong> are the mechanism to use when the work can be split. The parent session delegates, child sessions work, and you still review what comes back.</p>
-<p>This guide is for developers and freelancers who need the workflow. The series overview is <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
+<p>This guide is for developers and freelancers who need the workflow. If you prefer a visual workspace, the desktop Agents Window can run parallel agents and review diffs. The commands below are the terminal path. The series overview is <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
 <h2>What Grok Build subagents are in this workflow</h2>
 <p>Official docs describe subagents as independent child sessions with their own context. They return a summary to the parent when they finish. Built-in roles include a general-purpose child, an explore child that reads and searches without editing, and a plan child that drafts a plan without editing. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a> for the product surface, and the <a href="https://x.ai/news/grok-build-cli">launch note</a> for parallel delegation.</p>
-<p>The May 2026 note says that for larger tasks Grok Build delegates work to specialised subagents that run in parallel. It also says you can launch subagents in their own worktrees.</p>
+<p>The May 2026 note says that for larger tasks Grok Build delegates work to specialized subagents that run in parallel. It also says you can launch subagents in their own worktrees.</p>
 <h2>1. Split research before you split edits</h2>
 <p>The first benefit is parallel investigation. An explore child can search and read without changing files. That is useful when you need to find the source of a failure across several areas before anyone edits.</p>
+<p>You can ask for that split in one parent prompt:</p>
+<pre><code class="language-text">Explore this repo in parallel: one subagent lists the folder structure, another finds the test or run commands, another summarizes the README. Do not edit files.
+</code></pre>
+<p>Use <code>/tasks</code> or <code>Ctrl+G</code> to see running subagents. Press Enter on a row to open that child session.</p>
 <p>Keep the parent session as the place where you decide. Child summaries are inputs. They are not automatic truth.</p>
-<p>In the illustration below, you can see three read-only subagents: one lists the folder structure, one finds run and test commands, and one summarizes the README.</p>
-<p><img alt="Illustration of three parallel Grok Build subagents exploring folder structure, commands, and the README" src="../images/04-subagents-parallel.webp" /></p>
-<p>Figure 1: Illustration of three read-only subagents returning summaries in parallel.</p>
+<p>In the figure below, you can see three read-only subagents: one lists the folder structure, one finds run and test commands, and one summarizes the README.</p>
+<p><img alt="Three parallel Grok Build subagents exploring folder structure, commands, and the README" src="../images/04-subagents-parallel.webp" /></p>
+<p>Figure 1: Three read-only subagents returning summaries in parallel.</p>
 <p><em>Parallel coding agents</em> help only if you can still read the combined result. If five summaries arrive and you approve them unread, you have created noise.</p>
 <h2>2. Use worktrees when parallel edits could collide</h2>
 <p>The second benefit is isolation. Official worktree docs say a worktree session runs in an isolated copy of the repository, so parallel agents cannot overwrite each other’s files. Worktrees require a git repository. Subagents can request worktree isolation when the parent delegates parallel work.</p>
-<p>You can start a worktree with <code>grok -w</code>, or use the documented welcome-screen and dashboard shortcuts. A worktree is a real git checkout. Land changes with ordinary git. That is the practical meaning of a <em>git worktree agent</em> session.</p>
+<p>You can start a worktree with <code>grok -w</code>, or use the documented welcome-screen and dashboard shortcuts. <code>Ctrl+W</code> on the welcome screen opens the New Worktree dialog. A worktree is a real git checkout. Land changes with ordinary git. That is the practical meaning of a <em>git worktree agent</em> session.</p>
+<pre><code class="language-bash">grok -w
+grok --worktree=feat &quot;refactor module X&quot;
+</code></pre>
 <p>The caveat is housekeeping. Ending a session can leave a worktree in place. List and remove leftover checkouts when the work is done, and do not delete a worktree that still holds uncommitted work.</p>
 <p>Official docs also list <code>grok worktree list</code>, <code>grok worktree show</code>, <code>grok worktree rm</code>, and <code>grok worktree gc</code>. Use those commands when you need to see what still exists on disk. A forgotten worktree is not only clutter. It can hide unfinished edits that never landed in the main checkout.</p>
-<p>Grok Build worktrees are useful because they protect files. They do not merge the work for you. After the parallel run, decide which checkout holds the change you want, and use git to land it.</p>
+<p><em>Grok Build worktrees</em> are useful because they protect files. They do not merge the work for you. After the parallel run, decide which checkout holds the change you want, and use git to land it.</p>
 <h2>3. Keep a plan gate on a split large refactor</h2>
 <p>The third benefit is sequence. Do not start parallel edits on an unclear task. Use plan mode first, then split. That keeps <a href="grok-build-plan-mode.html">Grok Build plan mode</a> in front of a <em>split large refactor</em>.</p>
 <p>Official plan-mode docs say subagent edits are refused until the plan is approved, in the same way as parent edits. That is useful. It is not a substitute for reading the later diffs.</p>
@@ -149,8 +189,6 @@ code {
 </ol>
 <h2>Conclusion</h2>
 <p><strong>Grok Build subagents</strong> help you split large tasks when you keep a parent review and, where needed, isolated worktrees. The point is clearer parallel work, not unsupervised work.</p>
-<p>If you want to talk through a large split before you run it, <u><strong>Get in touch</strong></u>.</p>
-<p>Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u></p>
     </article>
   </div>
 </body>

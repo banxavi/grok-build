@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grok Build for Business: Benefits and Limits</title>
-  <meta name="description" content="Grok Build for business can speed technical work if you keep plan review, secret handling, and human approval in place.">
+  <title>Grok Build for Business: Benefits, Limits, and Risks</title>
+  <meta name="description" content="Grok Build for business can speed technical work if you keep plan review, AGENTS.md rules, secret handling, and a human approval step in place.">
+  <meta property="og:title" content="Grok Build for Business: Benefits, Limits, and Risks">
+  <meta property="og:description" content="Grok Build for business can speed technical work if you keep plan review, AGENTS.md rules, secret handling, and a human approval step in place.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Build for Business: Benefits, Limits, and Risks">
+  <meta name="twitter:description" content="Grok Build for business can speed technical work if you keep plan review, AGENTS.md rules, secret handling, and a human approval step in place.">
   <style>
 :root {
   --bg: #f6f3ee;
@@ -71,6 +77,34 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
 .note {
   font-family: "Segoe UI", sans-serif;
   font-size: 13px;
@@ -94,15 +128,14 @@ code {
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar"><a href="index.html">All articles</a> · <span>grok-build-for-business</span></div>
+    <div class="topbar"><a href="index.html">All articles</a></div>
     <article class="paper">
-      <p class="note">Preview only. Figures are labeled illustrations, not live product screenshots.</p>
       <h1>Grok Build for Business: Benefits, Limits, and Risks to Control</h1>
 <p>Owners usually ask four questions about an <em>AI coding agent for business</em>: will it save time, what will it cost in rework, what can go wrong, and who still owns quality? <strong>Grok Build for business</strong> is useful only when those questions have operational answers.</p>
 <p>This guide is for managers who need benefits and limits in plain language. The series overview is <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
 <h2>When Grok Build for business is a fit</h2>
-<p>Use Grok Build when the work lives in a repository, the finish line can be checked, and a person can review the result. Do not use it as an unsupervised publisher of client claims or legal text. Official docs describe a terminal agent that can edit files and run commands. That power is the benefit and the risk. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
-<p><em>When to use an AI coding agent</em> is therefore a control question. If nobody can review the diff, the organisation is not ready to delegate the change.</p>
+<p>Use Grok Build when the work lives in a repository, the finish line can be checked, and a person can review the result. Do not use it as an unsupervised publisher of client claims or legal text. Official docs describe a desktop app and a terminal agent that can edit files and run commands. That power is the benefit and the risk. Managers who do not want a CLI can start in the desktop app. See <a href="https://docs.grok.com/build/agents-window/help/getting-started/install">Download and install Grok Build</a> and the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
+<p><em>When to use an AI coding agent</em> is therefore a control question. If nobody can review the diff, the organization is not ready to delegate the change.</p>
 <p>Separate internal drafts from customer-facing output. An internal refactor with tests is a better first use than a public page full of claims. The first use teaches the review habit. The second use adds brand and legal risk.</p>
 <p>Cost, in this article, means rework and review time. A cheap generation that needs a full rewrite is not a saving. Judge the work by the reviewed result and the time spent correcting it.</p>
 <h2>1. Use plan review to protect quality and rework cost</h2>
@@ -110,22 +143,31 @@ code {
 <p>For a manager, this is how quality stays visible. The team can ask: was the plan approved, and does the diff match it?</p>
 <h2>2. Put shared rules in AGENTS.md so sessions start from the same constraints</h2>
 <p>The second benefit is consistency. Grok Build reads <code>AGENTS.md</code>. You can store conventions, test commands, and architecture notes there. Skills, plugins, and hooks can add repeatable checks. See the <a href="https://x.ai/news/grok-build-cli">launch note</a> and <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python</a>.</p>
-<p>In the illustration below, you can see a code editor with <code>AGENTS.md</code> open, three project rules, and a <code>skills/review-copy/SKILL.md</code> file in the explorer.</p>
-<p><img alt="Illustration of a demo repository showing AGENTS.md and a skills/review-copy folder" src="../images/07-agents-md-skills.webp" /></p>
-<p>Figure 1: Illustration of reusable project rules and a skills folder in the repository.</p>
+<p>A short starter file is enough for a first team:</p>
+<pre><code class="language-markdown"># Project rules
+
+- Stay read-only until the plan is approved.
+- Never invent facts, quotes, logos, or numbers.
+- Run available tests, inspect the diff, and check the result in a browser.
+- Keep secrets out of prompts, logs, and commits.
+</code></pre>
+<p>Save that file as <code>AGENTS.md</code> at the repo root. Then run <code>grok inspect</code> to confirm that the session loaded it.</p>
+<p>In the figure below, you can see a code editor with <code>AGENTS.md</code> open, three project rules, and a <code>skills/review-copy/SKILL.md</code> file in the explorer.</p>
+<p><img alt="Demo repository showing AGENTS.md and a skills/review-copy folder" src="../images/07-agents-md-skills.webp" /></p>
+<p>Figure 1: Reusable project rules and a skills folder in the repository.</p>
 <p>Shared rules reduce repeated briefing. They do not replace review. A weak <code>AGENTS.md</code> can also spread a weak convention.</p>
 <h2>3. Allow automation only with secret handling and a narrow job</h2>
-<p>The third benefit is less repetitive pipeline work. Headless mode, <code>grok -p</code>, can run in scripts and CI. That can help a team summarise a failure or run a defined check. See <a href="grok-build-headless-ci.html">Grok Build headless mode</a>.</p>
+<p>The third benefit is less repetitive pipeline work. Headless mode, <code>grok -p</code>, can run in scripts and CI. That can help a team summarize a failure or run a defined check. See <a href="grok-build-headless-ci.html">Grok Build headless mode</a>.</p>
 <p>The matching <em>AI coding agent risks</em> are unattended edits, leaked keys, and <code>--always-approve</code> on a job that can change important files. Keep automation narrow until the review path is proven.</p>
 <h2>4. Judge the tool by a reviewed outcome</h2>
 <p>The fourth benefit is a concrete deliverable, such as a page a stakeholder can open. Still compare that page with the brief. See <a href="build-landing-page-with-grok-build.html">building a landing page with Grok Build</a>.</p>
-<p>A manager can ask for three artefacts after a delegated task: the approved plan, the diff, and the check result. If any of those is missing, the work is not ready for a stakeholder demo. That request is simple, and it keeps the conversation on evidence.</p>
+<p>A manager can ask for three artifacts after a delegated task: the approved plan, the diff, and the check result. If any of those is missing, the work is not ready for a stakeholder demo. That request is simple, and it keeps the conversation on evidence.</p>
 <p>Keep a short list of tasks that need extra review: anything that touches credentials, payments, personal data, or public claims. The agent may still help draft, but a person signs off.</p>
 <p>Name an owner for each delegated task. The owner writes the finish line, reviews the plan, and accepts or rejects the result. Without that owner, the team has a tool and no decision. Speed then turns into unclear accountability.</p>
 <p>A sensible first month is one internal workflow, one review checklist, and a written note of mistakes. Do not start with unattended production edits. Start where a wrong change is cheap to revert, and expand only after the review habit is real.</p>
 <p>Developers on the team still need the setup and command detail. That is why this series keeps separate articles for install, plan mode, subagents, and headless runs. Managers can stay on outcomes. The people doing the work still need the controls.</p>
 <p>Ask for a short written close after each delegated task: what changed, what was reviewed, and what still needs a human check. That note is more useful than a fluent demo. It also gives the next session a better brief.</p>
-<p>Train the review habit on one internal task before you use the tool on a customer-facing page. An internal task lets the team practise plan comments, diff review, and secret handling without putting public claims at risk. After that first loop is stable, you can decide whether a wider rollout is justified. Keep the same owner and the same three artefacts as the work grows. If the owner cannot review the plan, the diff, and the check result, pause the rollout and return to the smaller internal task until that review is possible for every change.</p>
+<p>Train the review habit on one internal task before you use the tool on a customer-facing page. An internal task lets the team practice plan comments, diff review, and secret handling without putting public claims at risk. After that first loop is stable, you can decide whether a wider rollout is justified. Keep the same owner and the same three artifacts as the work grows. If the owner cannot review the plan, the diff, and the check result, pause the rollout and return to the smaller internal task until that review is possible for every change.</p>
 <h2>Limits and caveats</h2>
 <p>Do not claim that Grok Build replaces developers. A person still sets the goal, reviews the work, and accepts the risk.</p>
 <p>Other limits to keep:</p>
@@ -149,8 +191,6 @@ code {
 </ol>
 <h2>Conclusion</h2>
 <p><strong>Grok Build for business</strong> is a practical option when speed is paired with review. The benefits are a visible plan, reusable rules, and optional automation. The limits are misunderstanding, unattended change, and the need for a human owner.</p>
-<p>If you want to discuss a controlled first use in your own workflow, <u><strong>Get in touch</strong></u>.</p>
-<p>Contact: <u>[NEEDS INPUT: CTA contact — email, URL, or social handle]</u></p>
     </article>
   </div>
 </body>
