@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Build Plan Mode: Approve Plans and Review Diffs</title>
+  <meta name="description" content="Use Grok Build plan mode to comment on a plan, approve it, and review each diff before you accept an AI coding change in your own repository.">
+  <meta property="og:title" content="Grok Build Plan Mode: Approve Plans and Review Diffs">
+  <meta property="og:description" content="Use Grok Build plan mode to comment on a plan, approve it, and review each diff before you accept an AI coding change in your own repository.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Build Plan Mode: Approve Plans and Review Diffs">
+  <meta name="twitter:description" content="Use Grok Build plan mode to comment on a plan, approve it, and review each diff before you accept an AI coding change in your own repository.">
+  <style>
+:root {
+  --bg: #f6f3ee;
+  --paper: #fffdf9;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e0d6;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05);
+}
+.kicker {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2.1rem; margin-top: 0; }
+h2 { margin-top: 2rem; font-size: 1.45rem; }
+h3 { margin-top: 1.4rem; font-size: 1.15rem; }
+p, li { font-size: 1.05rem; }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0 8px;
+  background: #0b1220;
+}
+.caption, p:has(+ img), figcaption { color: var(--muted); }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+  background: #f3efe8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: #1c1917;
+  color: #f5f5f4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3efe8; }
+.note {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+}
+.card-list { list-style: none; padding: 0; margin: 0; }
+.card-list li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 12px;
+  background: white;
+}
+.card-list a { text-decoration: none; font-weight: 700; }
+.meta { color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a href="index.html">All articles</a></div>
+    <article class="paper">
+      <h1>Grok Build Plan Mode: How to Review the Plan and the Diff</h1>
+<p>When you delegate a multi-step change to an agent, the risk is not only bad syntax. The risk is a confident change that solves the wrong problem. <strong>Grok Build plan mode</strong> is the gate to use before product files change. You want a written plan, a chance to comment, and a diff you can reject.</p>
+<p>This guide is for business owners and managers who care about quality and rework, with the desktop steps and CLI commands a developer needs to run the same loop. The series overview is <a href="how-i-use-grok-build.html">how to use Grok Build</a>.</p>
+<h2>Why a plan gate matters before code changes</h2>
+<p>Official docs say that in plan mode the agent explores the codebase and drafts a plan for approval before it edits anything. Only Markdown files may be edited until approval. Auto and always-approve do not skip that review. See the <a href="https://docs.x.ai/build/overview">Terminal UI overview</a>.</p>
+<p>The May 2026 launch note describes the same idea in operational terms: you can approve the plan, comment on individual steps, or rewrite it before execution. After approval, each change appears as a diff. See the <a href="https://x.ai/news/grok-build-cli">launch note</a>.</p>
+<p>For a manager, that is a cost control. A wrong plan caught early is cheaper than a wrong implementation spread across a demo. For a developer, it is a structured <em>plan before coding</em> step.</p>
+<h2>1. Enter grok build plan mode when the task is ambiguous or high impact</h2>
+<p>The first benefit is a clear moment to slow down. Official docs recommend plan mode for ambiguous architecture, unclear requirements, or high-impact restructures. They also say to skip it for clear one-path changes, obvious bug fixes, renames, formatting, or pure research.</p>
+<p>In the desktop app, open the Agent panel with <code>Ctrl+I</code>, or <code>Cmd+I</code> on a Mac. Press <code>Shift+Tab</code> from the chat input, or use the mode picker, until you reach Plan. Type the request and press Enter. The agent may ask clarifying questions, then writes a plan you can read and edit. When the plan is right, click Build. See <a href="https://docs.grok.com/build/agents-window/agent/plan-mode">Agents Window plan mode</a>.</p>
+<p>In the CLI, you can enter with <code>/plan</code> or by cycling modes with <code>Shift+Tab</code>. From Agent, one press lands on Plan, then Ask, Auto when available, then Always-approve. The agent can also enter plan mode on its own when a task looks ambiguous. That automatic entry is not a permission prompt. You still have to review what comes back.</p>
+<p>A first plan prompt can stay narrow:</p>
+<pre><code class="language-text">/plan Add a short README section that explains how to run this project. Do not edit product files yet.
+</code></pre>
+<p>This is where <em>grok build plan mode</em> earns its place. Use it when you cannot yet name the files and the finish line with confidence.</p>
+<p>Use it also when a manager needs to see the approach before anyone spends a day on the wrong build. The plan is a cheaper review object than a large diff. If the requirement is still moving, rewrite the plan rather than repair a half-finished change.</p>
+<p>For a clear rename or a one-line fix, skip this mode. Official docs say the same. Using plan mode on every tiny edit would add delay without adding much control.</p>
+<h2>2. Comment on the plan before you approve an AI coding plan</h2>
+<p>The second benefit is line-level feedback. In the desktop app, review and edit the plan in chat or as a Markdown file, then click Build only when the steps match the goal. In the CLI, official docs list these shortcuts on the review screen:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td>Approve and start building</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>Request changes, then type notes and press Enter</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>Comment on the selected line or range</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Quit plan review and turn plan mode off</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Move focus between the plan preview and the prompt</td>
+</tr>
+</tbody>
+</table>
+<p>You can reopen a saved plan with <code>/view-plan</code>.</p>
+<p>Use comments to correct scope, name a constraint, or reject a step that would touch the wrong area. Do not approve a plan that you have only skimmed.</p>
+<p>In the figure below, you can see a proposed README plan, a highlighted step 4, and a comment that says to keep changes inside <code>README.md</code> only.</p>
+<p><img alt="Grok Build plan mode with a comment on step 4 of a README plan" src="images/02-plan-mode.webp" /></p>
+<p>Figure 1: Plan review with one comment attached and no product edits yet.</p>
+<p>The business outcome is a recorded decision. The plan is no longer only in the agent’s head. The caveat is that a tidy plan can still be wrong. Check it against the real requirement, not against how complete it looks.</p>
+<h2>3. Review every diff after execution</h2>
+<p>The third benefit is a visible change set. The launch note states that once a plan is approved, every change shows up as a diff. That is the second half of <em>grok build diff review</em>. A plan gate without a later read of the edits is incomplete.</p>
+<p>In the figure below, you can see a <code>README.md</code> diff with removed TODO lines and an added “Running Locally” section. Client and secret fields are shown as redacted.</p>
+<p><img alt="README.md diff with removed TODO lines and an added Running Locally section" src="images/03-diff-review.webp" /></p>
+<p>Figure 2: Reviewable README diff after a planned change.</p>
+<p>Look for scope creep, secret leaks, and edits outside the approved steps. If the diff does not match the plan, stop. Do not leave the review for later.</p>
+<h2>4. Ask for a test run after you accept the direction</h2>
+<p>The fourth benefit is a check that goes beyond reading. Real Python states that the agent can run the test suite to check its changes. Use that after the diff looks aligned with the plan. See <a href="https://realpython.com/ref/ai-coding-tools/grok-build/">Real Python</a>.</p>
+<p>In the figure below, you can see a test prompt, a <code>node --test</code> command, three passing checks, and a caveat that passing tests are not a full guarantee.</p>
+<p><img alt="Grok Build test run with three passing checks and a quality caveat" src="images/06-test-run.webp" /></p>
+<p>Figure 3: Post-change test run that still asks you to verify the page in a browser.</p>
+<p>A green suite helps. It does not prove security, accessibility, or product fit. <em>AI agent code review</em> still needs a person. Keep the plan, the diff, and the test result together so a manager can see the same three artifacts.</p>
+<h2>Limits and caveats</h2>
+<p>Plan mode is a control, not a guarantee.</p>
+<ul>
+<li>Official docs note that plan mode gates edit tools, not the shell. A command can still write through redirection.</li>
+<li>Subagents inherit the same edit refusal until approval, and they still follow permission mode.</li>
+<li>Always-approve does not skip plan review, but it can still change how later tools run.</li>
+</ul>
+<p>If the next task is large, combine this gate with <a href="grok-build-subagents.html">Grok Build subagents</a>. If the work is a product demo, keep the same gate on <a href="build-landing-page-with-grok-build.html">a landing-page build</a>. Business readers can also read <a href="grok-build-for-business.html">Grok Build for business</a>.</p>
+<h2>How to start</h2>
+<ol>
+<li>Open the repository. Setup is in <a href="install-grok-build.html">install Grok Build</a>.</li>
+<li>In the desktop app, press <code>Ctrl+I</code> or <code>Cmd+I</code>, then <code>Shift+Tab</code> until Plan is selected. In the CLI, start <code>grok</code> and enter plan mode with <code>/plan</code> or <code>Shift+Tab</code>.</li>
+<li>Paste a narrow plan prompt, then read the plan against the real requirement.</li>
+<li>In the desktop app, edit the plan or ask for changes, then click Build. In the CLI, comment with <code>c</code>, request changes with <code>s</code>, or approve with <code>a</code>.</li>
+<li>Read the diff.</li>
+<li>Run the project’s tests, then correct anything the suite does not cover.</li>
+</ol>
+<h2>Conclusion</h2>
+<p><strong>Grok Build plan mode</strong> is how you keep quality under control when you delegate. Approve a plan, read the diff, and still run checks. That loop does not make the agent perfect. It makes the work reviewable.</p>
+<p>Keep secrets and client names redacted in any published figure.</p>
+    </article>
+  </div>
+</body>
+</html>
